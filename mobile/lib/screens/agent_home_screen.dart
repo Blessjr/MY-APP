@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -42,15 +42,14 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
         body: {'status': status},
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${booking.reference} updated.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('${booking.reference} updated.')));
       await _refresh();
     } on ApiException catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error.message)));
       }
     } finally {
       if (mounted) setState(() => _working = false);
@@ -81,8 +80,9 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       ErrorView(
-                        message:
-                            error is ApiException ? error.message : '$error',
+                        message: error is ApiException
+                            ? error.message
+                            : '$error',
                         onRetry: _refresh,
                       ),
                     ],
@@ -91,33 +91,40 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
 
                 final bookings = snapshot.data ?? const <Booking>[];
                 final now = DateTime.now();
-                final today = bookings
-                    .where((b) => b.isToday && !b.isCancelled)
-                    .toList()
-                  ..sort((a, b) => a.scheduledFor.compareTo(b.scheduledFor));
-                final upcoming = bookings
-                    .where((b) =>
-                        b.isActive &&
-                        !b.isToday &&
-                        b.scheduledFor.isAfter(now))
-                    .toList()
-                  ..sort((a, b) => a.scheduledFor.compareTo(b.scheduledFor));
-                final pending =
-                    bookings.where((b) => b.isPending).length;
-                final completed =
-                    bookings.where((b) => b.isCompleted).length;
+                final today =
+                    bookings.where((b) => b.isToday && !b.isCancelled).toList()
+                      ..sort(
+                        (a, b) => a.scheduledFor.compareTo(b.scheduledFor),
+                      );
+                final upcoming =
+                    bookings
+                        .where(
+                          (b) =>
+                              b.isActive &&
+                              !b.isToday &&
+                              b.scheduledFor.isAfter(now),
+                        )
+                        .toList()
+                      ..sort(
+                        (a, b) => a.scheduledFor.compareTo(b.scheduledFor),
+                      );
+                final pending = bookings.where((b) => b.isPending).length;
+                final completed = bookings.where((b) => b.isCompleted).length;
 
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
+                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
                   children: [
                     ScreenHeader(
-                      title: 'Hello, $firstName',
-                      subtitle: 'Your appointments and workload at a glance.',
+                      eyebrow: 'Team workspace',
+                      title: 'Good to see you, $firstName',
+                      subtitle:
+                          'Your day, appointments and workload at a glance.',
                     ),
                     if (user.isOwner) ...[
                       const SizedBox(height: 14),
                       const InfoBanner(
-                        text: 'Owner reports and agent management live in the '
+                        text:
+                            'Owner reports and agent management live in the '
                             'web dashboard. This app shows the bookings assigned '
                             'to you.',
                       ),
@@ -130,6 +137,7 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                             label: 'TODAY',
                             value: '${today.length}',
                             color: brandNavy,
+                            icon: Icons.today_outlined,
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -138,6 +146,7 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                             label: 'PENDING',
                             value: '$pending',
                             color: brandGoldDark,
+                            icon: Icons.pending_actions_outlined,
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -146,6 +155,7 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                             label: 'COMPLETED',
                             value: '$completed',
                             color: const Color(0xFF17703A),
+                            icon: Icons.task_alt_outlined,
                           ),
                         ),
                       ],
@@ -157,7 +167,8 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                       const EmptyState(
                         icon: Icons.free_breakfast_outlined,
                         title: 'Nothing scheduled today',
-                        message: 'Enjoy the quiet, or check your upcoming week.',
+                        message:
+                            'Enjoy the quiet, or check your upcoming week.',
                       )
                     else
                       for (final booking in today) ...[
@@ -183,9 +194,7 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .outlineVariant,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: const Text(
@@ -203,16 +212,16 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .outlineVariant,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: Column(
                           children: [
-                            for (var i = 0;
-                                i < upcoming.length && i < 6;
-                                i++) ...[
+                            for (
+                              var i = 0;
+                              i < upcoming.length && i < 6;
+                              i++
+                            ) ...[
                               if (i > 0) const Divider(height: 1),
                               ListTile(
                                 dense: true,
@@ -225,8 +234,7 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(
-                                    timeFormat
-                                        .format(upcoming[i].scheduledFor),
+                                    timeFormat.format(upcoming[i].scheduledFor),
                                     style: const TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w700,
@@ -264,40 +272,70 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value, required this.color});
+  const _Stat({
+    required this.label,
+    required this.value,
+    required this.color,
+    required this.icon,
+  });
 
   final String label;
   final String value;
   final Color color;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        boxShadow: [
+          BoxShadow(
+            color: brandNavy.withValues(alpha: 0.035),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1,
-              color: Color(0xFF8A8F98),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                    color: brandMuted,
+                  ),
+                ),
+              ),
+              Container(
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.09),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(icon, size: 16, color: color),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 12),
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 28,
               fontWeight: FontWeight.w800,
               color: color,
+              height: 1,
             ),
           ),
         ],

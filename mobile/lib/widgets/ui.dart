@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../core/api_client.dart';
@@ -29,6 +29,15 @@ class BrandMark extends StatelessWidget {
       decoration: BoxDecoration(
         color: light ? Colors.white : brandNavy,
         borderRadius: BorderRadius.circular(size * 0.28),
+        boxShadow: light
+            ? null
+            : [
+                BoxShadow(
+                  color: brandNavy.withValues(alpha: 0.14),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       alignment: Alignment.center,
       child: Text(
@@ -98,30 +107,39 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outlineVariant,
-          style: BorderStyle.solid,
-        ),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         children: [
-          Icon(icon, size: 34, color: brandGold),
-          const SizedBox(height: 12),
+          Container(
+            height: 58,
+            width: 58,
+            decoration: BoxDecoration(
+              color: brandSurface,
+              borderRadius: BorderRadius.circular(19),
+            ),
+            child: Icon(icon, size: 27, color: brandNavy),
+          ),
+          const SizedBox(height: 16),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
           ),
           if (message != null) ...[
             const SizedBox(height: 6),
             Text(
               message!,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+              style: const TextStyle(
+                fontSize: 13,
+                color: brandMuted,
+                height: 1.45,
+              ),
             ),
           ],
           if (action != null) ...[const SizedBox(height: 16), action!],
@@ -190,12 +208,14 @@ class ScreenHeader extends StatelessWidget {
     this.subtitle,
     this.action,
     this.onDark = false,
+    this.eyebrow,
   });
 
   final String title;
   final String? subtitle;
   final Widget? action;
   final bool onDark;
+  final String? eyebrow;
 
   @override
   Widget build(BuildContext context) {
@@ -208,20 +228,33 @@ class ScreenHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (eyebrow != null) ...[
+                Text(
+                  eyebrow!.toUpperCase(),
+                  style: const TextStyle(
+                    color: brandGoldDark,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.6,
+                  ),
+                ),
+                const SizedBox(height: 7),
+              ],
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 23,
+                  fontSize: 25,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
+                  letterSpacing: -0.7,
+                  height: 1.12,
                   color: color,
                 ),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 4),
+                const SizedBox(height: 7),
                 Text(
                   subtitle!,
-                  style: TextStyle(fontSize: 13, color: muted),
+                  style: TextStyle(fontSize: 13.5, color: muted, height: 1.4),
                 ),
               ],
             ],
@@ -234,7 +267,11 @@ class ScreenHeader extends StatelessWidget {
 }
 
 class InfoBanner extends StatelessWidget {
-  const InfoBanner({super.key, required this.text, this.icon = Icons.info_outline});
+  const InfoBanner({
+    super.key,
+    required this.text,
+    this.icon = Icons.info_outline,
+  });
 
   final String text;
   final IconData icon;

@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -63,23 +63,16 @@ class _ServicesScreenState extends State<ServicesScreen> {
     return RefreshIndicator(
       onRefresh: _refresh,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
         children: [
-          ScreenHeader(
-            title: 'Hello, $firstName',
-            subtitle: 'Choose a service and book a time that works for you.',
+          _WelcomeCard(firstName: firstName),
+          const SizedBox(height: 26),
+          const ScreenHeader(
+            eyebrow: 'Explore',
+            title: 'Services for your business',
+            subtitle: 'Thoughtful digital solutions, delivered by our team.',
           ),
-          const SizedBox(height: 18),
-          const Text(
-            'OUR SERVICES',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.4,
-              color: brandGoldDark,
-            ),
-          ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 16),
           FutureBuilder<List<Service>>(
             future: _future,
             builder: (context, snapshot) {
@@ -92,8 +85,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
               if (snapshot.hasError) {
                 final error = snapshot.error;
                 return ErrorView(
-                  message:
-                      error is ApiException ? error.message : '$error',
+                  message: error is ApiException ? error.message : '$error',
                   onRetry: () => setState(() => _future = _load()),
                 );
               }
@@ -124,6 +116,106 @@ class _ServicesScreenState extends State<ServicesScreen> {
   }
 }
 
+class _WelcomeCard extends StatelessWidget {
+  const _WelcomeCard({required this.firstName});
+
+  final String firstName;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [brandNavy, Color(0xFF173766)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: brandNavy.withValues(alpha: 0.14),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            right: -44,
+            top: -60,
+            child: Container(
+              height: 190,
+              width: 190,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: brandGold.withValues(alpha: 0.20),
+                  width: 28,
+                ),
+              ),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    height: 30,
+                    width: 30,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(
+                      Icons.auto_awesome_outlined,
+                      size: 16,
+                      color: brandGold,
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  const Text(
+                    'YOUR NOVENTIQ PORTAL',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Welcome, $firstName.',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 25,
+                  height: 1.1,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.6,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Let’s turn your next idea into something exceptional.',
+                style: TextStyle(
+                  color: Color(0xFFD8E0EB),
+                  fontSize: 13,
+                  height: 1.45,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ServiceCard extends StatelessWidget {
   const _ServiceCard({required this.service, required this.onBook});
 
@@ -133,11 +225,18 @@ class _ServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        boxShadow: [
+          BoxShadow(
+            color: brandNavy.withValues(alpha: 0.035),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,19 +245,19 @@ class _ServiceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                height: 44,
-                width: 44,
+                height: 50,
+                width: 50,
                 decoration: BoxDecoration(
-                  color: brandNavy.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(13),
+                  color: brandSurface,
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(
                   serviceIcon(service.icon),
                   color: brandNavy,
-                  size: 22,
+                  size: 24,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,8 +265,9 @@ class _ServiceCard extends StatelessWidget {
                     Text(
                       service.title,
                       style: const TextStyle(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        height: 1.2,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                     if (service.summary.isNotEmpty) ...[
@@ -175,9 +275,9 @@ class _ServiceCard extends StatelessWidget {
                       Text(
                         service.summary,
                         style: const TextStyle(
-                          fontSize: 12.5,
-                          color: Color(0xFF5B6472),
-                          height: 1.35,
+                          fontSize: 13,
+                          color: brandMuted,
+                          height: 1.45,
                         ),
                       ),
                     ],
@@ -187,6 +287,8 @@ class _ServiceCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
+          const Divider(height: 1),
+          const SizedBox(height: 13),
           Row(
             children: [
               _meta(Icons.schedule, '${service.durationMinutes} min'),
@@ -201,8 +303,8 @@ class _ServiceCard extends StatelessWidget {
                     ? 'On request'
                     : 'from ${money(service.priceFrom)}',
                 style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
                   color: brandGoldDark,
                 ),
               ),
@@ -214,7 +316,14 @@ class _ServiceCard extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onBook,
               style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-              child: const Text('Book this service'),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Book this service'),
+                  SizedBox(width: 8),
+                  Icon(Icons.arrow_forward_rounded, size: 17),
+                ],
+              ),
             ),
           ),
         ],
@@ -225,12 +334,9 @@ class _ServiceCard extends StatelessWidget {
   Widget _meta(IconData icon, String text) {
     return Row(
       children: [
-        Icon(icon, size: 14, color: const Color(0xFF8A8F98)),
+        Icon(icon, size: 15, color: brandGoldDark),
         const SizedBox(width: 5),
-        Text(
-          text,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF5B6472)),
-        ),
+        Text(text, style: const TextStyle(fontSize: 12, color: brandMuted)),
       ],
     );
   }

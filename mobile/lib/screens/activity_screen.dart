@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -66,19 +66,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
     setState(() => _working = true);
     try {
-      await SessionScope.of(context)
-          .api
+      await SessionScope.of(context).api
           .post('/agent/activities/', body: {'message': text});
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Note saved.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Note saved.')));
       await _refresh();
     } on ApiException catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error.message)));
       }
     } finally {
       if (mounted) setState(() => _working = false);
@@ -120,8 +117,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       ErrorView(
-                        message:
-                            error is ApiException ? error.message : '$error',
+                        message: error is ApiException
+                            ? error.message
+                            : '$error',
                         onRetry: _refresh,
                       ),
                     ],
@@ -134,9 +132,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
                   children: [
                     ScreenHeader(
+                      eyebrow: 'Team workspace',
                       title: 'Activity log',
-                      subtitle:
-                          'A private record of bookings, schedule changes and notes.',
+                      subtitle: 'A private record of bookings, schedule changes and notes.',
                       action: IconButton.filledTonal(
                         tooltip: 'Add note',
                         onPressed: _working ? null : _addNote,
@@ -163,8 +161,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(
-                            color:
-                                Theme.of(context).colorScheme.outlineVariant,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: Column(

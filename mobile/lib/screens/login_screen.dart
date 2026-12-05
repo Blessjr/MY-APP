@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -37,10 +37,8 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      await SessionScope.of(context).login(
-        username: _username.text,
-        password: _password.text,
-      );
+      await SessionScope.of(context)
+          .login(username: _username.text, password: _password.text);
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
     } catch (error) {
@@ -57,14 +55,14 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Column(
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.fromLTRB(26, 34, 26, 30),
+                    padding: const EdgeInsets.fromLTRB(26, 30, 26, 28),
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
                         colors: [brandNavy, Color(0xFF14315F)],
@@ -72,28 +70,41 @@ class _LoginScreenState extends State<LoginScreen> {
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(24),
-                        topRight: Radius.circular(24),
+                        topLeft: Radius.circular(28),
+                        topRight: Radius.circular(28),
                       ),
                     ),
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         BrandMark(size: 52, light: true),
-                        SizedBox(height: 20),
+                        SizedBox(height: 18),
                         Text(
-                          'NOVENTIQ',
+                          'CLIENT & TEAM PORTAL',
+                          style: TextStyle(
+                            color: brandGold,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.8,
+                          ),
+                        ),
+                        SizedBox(height: 10),
+                        Text(
+                          'NOVENTIQ Technologies',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 24,
+                            fontSize: 23,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 1.5,
+                            letterSpacing: -0.3,
                           ),
                         ),
                         SizedBox(height: 6),
                         Text(
                           'Innovation. Precision. Excellence.',
-                          style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12.5,
+                          ),
                         ),
                       ],
                     ),
@@ -104,12 +115,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: const BorderRadius.only(
-                        bottomLeft: Radius.circular(24),
-                        bottomRight: Radius.circular(24),
+                        bottomLeft: Radius.circular(28),
+                        bottomRight: Radius.circular(28),
                       ),
                       border: Border.all(
                         color: Theme.of(context).colorScheme.outlineVariant,
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: brandNavy.withValues(alpha: 0.06),
+                          blurRadius: 22,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
                     ),
                     child: Form(
                       key: _formKey,
@@ -119,8 +137,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text(
                             'Welcome back',
                             style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 22,
                               fontWeight: FontWeight.w800,
+                              letterSpacing: -0.5,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -128,7 +147,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             'Sign in to book services or manage your schedule.',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF6B7280),
+                              color: brandMuted,
+                              height: 1.4,
                             ),
                           ),
                           if (_error != null) ...[
@@ -146,8 +166,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             validator: (value) =>
                                 (value == null || value.trim().isEmpty)
-                                    ? 'Enter your username'
-                                    : null,
+                                ? 'Enter your username'
+                                : null,
                           ),
                           const SizedBox(height: 14),
                           TextFormField(
@@ -170,8 +190,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             validator: (value) =>
                                 (value == null || value.isEmpty)
-                                    ? 'Enter your password'
-                                    : null,
+                                ? 'Enter your password'
+                                : null,
                           ),
                           const SizedBox(height: 20),
                           FilledButton(
@@ -203,11 +223,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onPressed: _busy
                                     ? null
                                     : () => Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                            builder: (_) =>
-                                                const RegisterScreen(),
-                                          ),
+                                        MaterialPageRoute(
+                                          builder: (_) =>
+                                              const RegisterScreen(),
                                         ),
+                                      ),
                                 child: const Text('Create an account'),
                               ),
                             ],

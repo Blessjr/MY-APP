@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
@@ -52,10 +52,7 @@ class _HomeShellState extends State<HomeShell> {
           ]
         : <Widget>[
             ServicesScreen(onBook: _goToBook),
-            BookScreen(
-              initialService: _preselected,
-              onBooked: _goToBookings,
-            ),
+            BookScreen(initialService: _preselected, onBooked: _goToBookings),
             const BookingsScreen(),
             const ProfileScreen(),
           ];
@@ -117,29 +114,59 @@ class _HomeShellState extends State<HomeShell> {
       appBar: AppBar(
         title: const Row(
           children: [
-            BrandMark(size: 30, light: true),
-            SizedBox(width: 10),
-            Text('NOVENTIQ'),
+            BrandMark(size: 36),
+            SizedBox(width: 11),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'NOVENTIQ',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+                SizedBox(height: 2),
+                Text(
+                  'TECHNOLOGIES',
+                  style: TextStyle(
+                    color: Color(0xFF667085),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.6,
+                  ),
+                ),
+              ],
+            ),
           ],
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(height: 1, color: brandLine),
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.only(right: 16, left: 8),
             child: Center(
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 7,
+                ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
+                  color: const Color(0xFFFBF6EB),
                   borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: const Color(0xFFEAD9B4)),
                 ),
                 child: Text(
                   user.roleLabel,
                   style: const TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
-                    color: brandGold,
+                    letterSpacing: 0.5,
+                    color: brandGoldDark,
                   ),
                 ),
               ),
@@ -156,8 +183,8 @@ class _HomeShellState extends State<HomeShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
-        onDestinationSelected: (value) =>
-            setState(() => _index = value),
+        onDestinationSelected: (value) => setState(() => _index = value),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: destinations,
       ),
     );

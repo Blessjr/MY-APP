@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -40,9 +40,10 @@ class _BookingsScreenState extends State<BookingsScreen> {
   Future<void> _setStatus(Booking booking, String status) async {
     setState(() => _working = true);
     try {
-      await SessionScope.of(context)
-          .api
-          .post('/bookings/${booking.reference}/status/', body: {'status': status});
+      await SessionScope.of(context).api.post(
+        '/bookings/${booking.reference}/status/',
+        body: {'status': status},
+      );
       if (!mounted) return;
       _snack('${booking.reference} updated.');
       await _refresh();
@@ -78,8 +79,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
     setState(() => _working = true);
     try {
-      await SessionScope.of(context)
-          .api
+      await SessionScope.of(context).api
           .post('/bookings/${booking.reference}/cancel/');
       if (!mounted) return;
       _snack('${booking.reference} cancelled.');
@@ -92,9 +92,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -117,8 +116,9 @@ class _BookingsScreenState extends State<BookingsScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       ErrorView(
-                        message:
-                            error is ApiException ? error.message : '$error',
+                        message: error is ApiException
+                            ? error.message
+                            : '$error',
                         onRetry: _refresh,
                       ),
                     ],
@@ -134,6 +134,9 @@ class _BookingsScreenState extends State<BookingsScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
                   children: [
                     ScreenHeader(
+                      eyebrow: widget.staffView
+                          ? 'Team workspace'
+                          : 'Your account',
                       title: widget.staffView ? 'Bookings' : 'My bookings',
                       subtitle: widget.staffView
                           ? 'Confirm, complete or cancel appointments.'
@@ -165,8 +168,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                   color: _filter == entry.$1
                                       ? brandNavy
                                       : Theme.of(context)
-                                          .colorScheme
-                                          .outlineVariant,
+                                            .colorScheme
+                                            .outlineVariant,
                                 ),
                                 labelStyle: TextStyle(
                                   fontSize: 12,
@@ -181,6 +184,36 @@ class _BookingsScreenState extends State<BookingsScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 11,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.72),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.event_available_outlined,
+                            size: 17,
+                            color: brandGoldDark,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${visible.length} '
+                            '${visible.length == 1 ? 'appointment' : 'appointments'}',
+                            style: const TextStyle(
+                              color: brandMuted,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     if (visible.isEmpty)
                       EmptyState(
                         icon: Icons.event_note_outlined,
@@ -200,8 +233,9 @@ class _BookingsScreenState extends State<BookingsScreen> {
                           onStatus: widget.staffView
                               ? (status) => _setStatus(booking, status)
                               : null,
-                          onCancel:
-                              widget.staffView ? null : () => _cancel(booking),
+                          onCancel: widget.staffView
+                              ? null
+                              : () => _cancel(booking),
                         ),
                         const SizedBox(height: 12),
                       ],

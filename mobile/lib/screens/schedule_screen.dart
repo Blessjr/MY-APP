@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -86,9 +86,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<T?> _guard<T>(Future<T?> Function() action) async {
@@ -118,12 +117,15 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     }
 
     final ok = await _guard(() async {
-      await SessionScope.of(context).api.post('/agent/schedule/', body: {
-        'weekday': input.weekday,
-        'start_time': _timeParam(input.start),
-        'end_time': _timeParam(input.end),
-        'is_active': true,
-      });
+      await SessionScope.of(context).api.post(
+        '/agent/schedule/',
+        body: {
+          'weekday': input.weekday,
+          'start_time': _timeParam(input.start),
+          'end_time': _timeParam(input.end),
+          'is_active': true,
+        },
+      );
       return true;
     });
     if (ok == true) {
@@ -135,11 +137,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   Future<void> _toggle(Availability window) async {
     final ok = await _guard(() async {
-      await SessionScope.of(context)
-          .api
-          .patch('/agent/schedule/${window.id}/', body: {
-        'is_active': !window.isActive,
-      });
+      await SessionScope.of(context).api.patch(
+        '/agent/schedule/${window.id}/',
+        body: {'is_active': !window.isActive},
+      );
       return true;
     });
     if (ok == true) {
@@ -150,8 +151,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   Future<void> _deleteWindow(Availability window) async {
     final ok = await _guard(() async {
-      await SessionScope.of(context)
-          .api
+      await SessionScope.of(context).api
           .delete('/agent/schedule/${window.id}/');
       return true;
     });
@@ -174,11 +174,14 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     }
 
     final ok = await _guard(() async {
-      await SessionScope.of(context).api.post('/agent/time-off/', body: {
-        'start_date': _dateParam(input.start),
-        'end_date': _dateParam(input.end),
-        'reason': input.reason,
-      });
+      await SessionScope.of(context).api.post(
+        '/agent/time-off/',
+        body: {
+          'start_date': _dateParam(input.start),
+          'end_date': _dateParam(input.end),
+          'reason': input.reason,
+        },
+      );
       return true;
     });
     if (ok == true) {
@@ -190,9 +193,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   Future<void> _deleteTimeOff(TimeOff entry) async {
     final ok = await _guard(() async {
-      await SessionScope.of(context)
-          .api
-          .delete('/agent/time-off/${entry.id}/');
+      await SessionScope.of(context).api.delete('/agent/time-off/${entry.id}/');
       return true;
     });
     if (ok == true) {
@@ -222,15 +223,17 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       ErrorView(
-                        message:
-                            error is ApiException ? error.message : '$error',
+                        message: error is ApiException
+                            ? error.message
+                            : '$error',
                         onRetry: _refresh,
                       ),
                     ],
                   );
                 }
 
-                final data = snapshot.data ??
+                final data =
+                    snapshot.data ??
                     const _ScheduleData(<Availability>[], <TimeOff>[]);
                 final windows = [...data.windows]
                   ..sort((a, b) {
@@ -242,9 +245,9 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
                   children: [
                     const ScreenHeader(
+                      eyebrow: 'Team workspace',
                       title: 'Working schedule',
-                      subtitle:
-                          'These hours decide which time slots clients can book.',
+                      subtitle: 'These hours decide which time slots clients can book.',
                     ),
                     const SizedBox(height: 18),
                     Row(
@@ -282,9 +285,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .outlineVariant,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: Column(
@@ -310,8 +311,9 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                     Switch(
                                       value: windows[i].isActive,
                                       activeThumbColor: brandNavy,
-                                      onChanged:
-                                          _working ? null : (_) => _toggle(windows[i]),
+                                      onChanged: _working
+                                          ? null
+                                          : (_) => _toggle(windows[i]),
                                     ),
                                     IconButton(
                                       tooltip: 'Delete window',
@@ -364,9 +366,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .outlineVariant,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: const Text(
@@ -383,16 +383,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .outlineVariant,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: Column(
                           children: [
-                            for (var i = 0;
-                                i < data.timeOff.length;
-                                i++) ...[
+                            for (var i = 0; i < data.timeOff.length; i++) ...[
                               if (i > 0) const Divider(height: 1),
                               ListTile(
                                 dense: true,
@@ -514,9 +510,8 @@ class _WindowDialogState extends State<_WindowDialog> {
           child: const Text('Cancel'),
         ),
         FilledButton(
-          onPressed: () => Navigator.of(context).pop(
-            _WindowInput(_weekday, _start, _end),
-          ),
+          onPressed: () =>
+              Navigator.of(context).pop(_WindowInput(_weekday, _start, _end)),
           child: const Text('Add'),
         ),
       ],
@@ -594,9 +589,9 @@ class _TimeOffDialogState extends State<_TimeOffDialog> {
           child: const Text('Cancel'),
         ),
         FilledButton(
-          onPressed: () => Navigator.of(context).pop(
-            _TimeOffInput(_start, _end, _reason.text.trim()),
-          ),
+          onPressed: () =>
+              Navigator.of(context)
+                  .pop(_TimeOffInput(_start, _end, _reason.text.trim())),
           child: const Text('Add'),
         ),
       ],

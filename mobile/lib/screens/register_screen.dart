@@ -1,7 +1,8 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
+import '../core/theme.dart';
 import '../widgets/ui.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -81,10 +82,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(24),
                   border: Border.all(
                     color: Theme.of(context).colorScheme.outlineVariant,
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: brandNavy.withValues(alpha: 0.05),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
                 ),
                 child: Form(
                   key: _formKey,
@@ -94,8 +102,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const Text(
                         'Your details',
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: 22,
                           fontWeight: FontWeight.w800,
+                          letterSpacing: -0.5,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -103,7 +112,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         'Clients can book services and follow their appointments.',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF6B7280),
+                          color: brandMuted,
+                          height: 1.4,
                         ),
                       ),
                       if (_error != null) ...[
@@ -123,8 +133,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                               validator: (value) =>
                                   (value == null || value.trim().isEmpty)
-                                      ? 'Required'
-                                      : null,
+                                  ? 'Required'
+                                  : null,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -144,7 +154,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         controller: _username,
                         decoration: const InputDecoration(
                           labelText: 'Username',
-                          helperText: 'Used to sign in. Letters, digits, @/./+/-/_',
+                          helperText:
+                              'Used to sign in. Letters, digits, @/./+/-/_',
                         ),
                         validator: (value) {
                           final text = value?.trim() ?? '';

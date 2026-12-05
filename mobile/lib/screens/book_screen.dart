@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/api_client.dart';
@@ -14,11 +14,7 @@ class _SlotOption {
 }
 
 class BookScreen extends StatefulWidget {
-  const BookScreen({
-    super.key,
-    this.initialService,
-    required this.onBooked,
-  });
+  const BookScreen({super.key, this.initialService, required this.onBooked});
 
   final Service? initialService;
   final VoidCallback onBooked;
@@ -162,8 +158,7 @@ class _BookScreenState extends State<BookScreen> {
 
       final slots = <_SlotOption>[
         for (final raw in (data['slots'] as List? ?? const []))
-          if (raw is String)
-            _SlotOption(raw, DateTime.parse(raw).toLocal()),
+          if (raw is String) _SlotOption(raw, DateTime.parse(raw).toLocal()),
       ];
 
       if (!mounted) return;
@@ -213,12 +208,15 @@ class _BookScreenState extends State<BookScreen> {
     });
 
     try {
-      final data = await _api.post('/bookings/', body: {
-        'service': serviceId,
-        'agent': agentId,
-        'scheduled_for': slot.iso,
-        'notes': _notes.text.trim(),
-      }) as Map<String, dynamic>;
+      final data = await _api.post(
+        '/bookings/',
+        body: {
+          'service': serviceId,
+          'agent': agentId,
+          'scheduled_for': slot.iso,
+          'notes': _notes.text.trim(),
+        },
+      ) as Map<String, dynamic>;
 
       final booking = Booking.fromJson(data);
       if (!mounted) return;
@@ -268,6 +266,7 @@ class _BookScreenState extends State<BookScreen> {
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
       children: [
         const ScreenHeader(
+          eyebrow: 'Reservation',
           title: 'Book a service',
           subtitle: 'Pick the service, the agent and an open time.',
         ),
@@ -282,137 +281,159 @@ class _BookScreenState extends State<BookScreen> {
             child: Center(child: CircularProgressIndicator()),
           )
         else ...[
-          _label('Service'),
-          _dropdown<int>(
-            value: _serviceId,
-            hint: 'Choose a service',
-            items: [
-              for (final service in _services)
-                DropdownMenuItem(
-                  value: service.id,
-                  child: Text(service.title),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: brandNavy.withValues(alpha: 0.035),
+                  blurRadius: 18,
+                  offset: const Offset(0, 6),
                 ),
-            ],
-            onChanged: (value) {
-              if (value == null || value == _serviceId) return;
-              setState(() => _serviceId = value);
-              _loadAgents();
-            },
-          ),
-          const SizedBox(height: 16),
-          _label('Agent'),
-          if (_loadingAgents)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: LinearProgressIndicator(minHeight: 2),
-            )
-          else if (_agents.isEmpty)
-            const _Hint(
-              'No agent currently offers this service. Try another service.',
-            )
-          else
-            _dropdown<int>(
-              value: _agentId,
-              hint: 'Choose an agent',
-              items: [
-                for (final agent in _agents)
-                  DropdownMenuItem(
-                    value: agent.id,
-                    child: Text(agent.name),
-                  ),
               ],
-              onChanged: (value) {
-                if (value == null || value == _agentId) return;
-                setState(() => _agentId = value);
-                _loadSlots();
-              },
             ),
-          const SizedBox(height: 16),
-          _label('Date'),
-          OutlinedButton.icon(
-            onPressed: _agentId == null ? null : _pickDate,
-            icon: const Icon(Icons.calendar_today_outlined, size: 18),
-            label: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(dateFormat.format(_date)),
-            ),
-            style: OutlinedButton.styleFrom(
-              alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-            ),
-          ),
-          const SizedBox(height: 16),
-          _label('Available times'),
-          if (_agentId == null)
-            const _Hint('Choose an agent to see open times.')
-          else if (_loadingSlots)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: LinearProgressIndicator(minHeight: 2),
-            )
-          else if (_slots.isEmpty)
-            const _Hint('No open times on this date. Try another day.')
-          else
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final option in _slots)
-                  ChoiceChip(
-                    label: Text(timeFormat.format(option.time)),
-                    selected: _slot?.iso == option.iso,
-                    selectedColor: brandNavy,
-                    backgroundColor: Colors.white,
-                    side: BorderSide(
-                      color: _slot?.iso == option.iso
-                          ? brandNavy
-                          : Theme.of(context).colorScheme.outlineVariant,
-                    ),
-                    labelStyle: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: _slot?.iso == option.iso
-                          ? Colors.white
-                          : brandInk,
-                    ),
-                    onSelected: (_) => setState(() => _slot = option),
-                  ),
-              ],
-            ),
-          const SizedBox(height: 16),
-          _label('Notes (optional)'),
-          TextField(
-            controller: _notes,
-            maxLines: 3,
-            decoration: const InputDecoration(
-              hintText: 'Anything we should know before the appointment?',
-            ),
-          ),
-          const SizedBox(height: 20),
-          FilledButton(
-            onPressed: _submitting ? null : _submit,
-            child: _submitting
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.2,
-                      color: Colors.white,
-                    ),
+                _label('Service'),
+                _dropdown<int>(
+                  value: _serviceId,
+                  hint: 'Choose a service',
+                  items: [
+                    for (final service in _services)
+                      DropdownMenuItem(
+                        value: service.id,
+                        child: Text(service.title),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value == null || value == _serviceId) return;
+                    setState(() => _serviceId = value);
+                    _loadAgents();
+                  },
+                ),
+                const SizedBox(height: 16),
+                _label('Agent'),
+                if (_loadingAgents)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: LinearProgressIndicator(minHeight: 2),
                   )
-                : Text(
-                    _slot == null
-                        ? 'Select a time to continue'
-                        : 'Request booking',
+                else if (_agents.isEmpty)
+                  const _Hint(
+                    'No agent currently offers this service. Try another service.',
+                  )
+                else
+                  _dropdown<int>(
+                    value: _agentId,
+                    hint: 'Choose an agent',
+                    items: [
+                      for (final agent in _agents)
+                        DropdownMenuItem(
+                          value: agent.id,
+                          child: Text(agent.name),
+                        ),
+                    ],
+                    onChanged: (value) {
+                      if (value == null || value == _agentId) return;
+                      setState(() => _agentId = value);
+                      _loadSlots();
+                    },
                   ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Requests stay pending until the team confirms them.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 11.5,
-              color: Colors.black.withValues(alpha: 0.45),
+                const SizedBox(height: 16),
+                _label('Date'),
+                OutlinedButton.icon(
+                  onPressed: _agentId == null ? null : _pickDate,
+                  icon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  label: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(dateFormat.format(_date)),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                _label('Available times'),
+                if (_agentId == null)
+                  const _Hint('Choose an agent to see open times.')
+                else if (_loadingSlots)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: LinearProgressIndicator(minHeight: 2),
+                  )
+                else if (_slots.isEmpty)
+                  const _Hint('No open times on this date. Try another day.')
+                else
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final option in _slots)
+                        ChoiceChip(
+                          label: Text(timeFormat.format(option.time)),
+                          selected: _slot?.iso == option.iso,
+                          selectedColor: brandNavy,
+                          backgroundColor: Colors.white,
+                          side: BorderSide(
+                            color: _slot?.iso == option.iso
+                                ? brandNavy
+                                : Theme.of(context).colorScheme.outlineVariant,
+                          ),
+                          labelStyle: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: _slot?.iso == option.iso
+                                ? Colors.white
+                                : brandInk,
+                          ),
+                          onSelected: (_) => setState(() => _slot = option),
+                        ),
+                    ],
+                  ),
+                const SizedBox(height: 16),
+                _label('Notes (optional)'),
+                TextField(
+                  controller: _notes,
+                  maxLines: 3,
+                  decoration: const InputDecoration(
+                    hintText: 'Anything we should know before the appointment?',
+                  ),
+                ),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: _submitting ? null : _submit,
+                  child: _submitting
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(
+                          _slot == null
+                              ? 'Select a time to continue'
+                              : 'Request booking',
+                        ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Requests stay pending until the team confirms them.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: Colors.black.withValues(alpha: 0.45),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -421,12 +442,12 @@ class _BookScreenState extends State<BookScreen> {
   }
 
   Widget _label(String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(
-          text,
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+    ),
+  );
 
   Widget _dropdown<T>({
     required T? value,
@@ -464,9 +485,7 @@ class _Hint extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outlineVariant,
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Text(
         text,

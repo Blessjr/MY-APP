@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
@@ -44,6 +44,7 @@ class ProfileScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
       children: [
         const ScreenHeader(
+          eyebrow: 'Account',
           title: 'Profile',
           subtitle: 'Your NOVENTIQ account details.',
         ),
@@ -57,6 +58,13 @@ class ProfileScreen extends StatelessWidget {
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: brandNavy.withValues(alpha: 0.14),
+                blurRadius: 22,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,7 +176,8 @@ class ProfileScreen extends StatelessWidget {
         if (user.isOwner) ...[
           const SizedBox(height: 14),
           const InfoBanner(
-            text: 'You are signed in as the owner. Agent management and '
+            text:
+                'You are signed in as the owner. Agent management and '
                 'business reports are available in the web dashboard.',
           ),
         ],
@@ -176,7 +185,8 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 14),
           const InfoBanner(
             icon: Icons.support_agent,
-            text: 'Need to change your details? Contact the NOVENTIQ team and '
+            text:
+                'Need to change your details? Contact the NOVENTIQ team and '
                 'we will update your account.',
           ),
         ],
