@@ -7,7 +7,7 @@
         {% if company.logo %}
           <img src="{{ company.logo.url }}" alt="{{ company.business_name }}" class="h-9 w-auto brightness-0 invert">
         {% else %}
-          <span class="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-white" aria-hidden="true">
+          <span class="grid h-9 w-9 place-items-center rounded-md bg-white/10 text-white ring-1 ring-white/15" aria-hidden="true">
             <span class="text-sm font-bold">{{ company.business_name|slice:":1" }}</span>
           </span>
         {% endif %}
@@ -19,7 +19,7 @@
       {% if company.social_links %}
         <div class="mt-6 flex flex-wrap gap-3">
           {% for link in company.social_links %}
-            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/30 hover:text-white">
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition duration-[120ms] hover:border-white/30 hover:bg-white/10 hover:text-white">
               {{ link.label }}
             </a>
           {% endfor %}
@@ -30,14 +30,14 @@
     <div>
       <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
       <ul class="mt-4 space-y-2.5 text-sm">
-        <li><a href="{% url 'core:home' %}" class="hover:text-white">Home</a></li>
-        <li><a href="{% url 'core:about' %}" class="hover:text-white">About us</a></li>
-        <li><a href="{% url 'services:list' %}" class="hover:text-white">Services</a></li>
-        <li><a href="{% url 'enquiries:contact' %}" class="hover:text-white">Contact</a></li>
+        <li><a href="{% url 'core:home' %}" class="transition duration-[120ms] hover:text-white">Home</a></li>
+        <li><a href="{% url 'core:about' %}" class="transition duration-[120ms] hover:text-white">About us</a></li>
+        <li><a href="{% url 'services:list' %}" class="transition duration-[120ms] hover:text-white">Services</a></li>
+        <li><a href="{% url 'enquiries:contact' %}" class="transition duration-[120ms] hover:text-white">Contact</a></li>
         {% if request.user.is_authenticated %}
-          <li><a href="{% url 'accounts:dashboard' %}" class="hover:text-white">Dashboard</a></li>
+          <li><a href="{% url 'accounts:dashboard' %}" class="transition duration-[120ms] hover:text-white">Dashboard</a></li>
         {% else %}
-          <li><a href="{% url 'accounts:login' %}" class="hover:text-white">Sign in</a></li>
+          <li><a href="{% url 'accounts:login' %}" class="transition duration-[120ms] hover:text-white">Sign in</a></li>
         {% endif %}
       </ul>
     </div>
@@ -46,7 +46,7 @@
       <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
       <ul class="mt-4 space-y-2.5 text-sm">
         {% for service in footer_services %}
-          <li><a href="{{ service.get_absolute_url }}" class="hover:text-white">{{ service.title }}</a></li>
+          <li><a href="{{ service.get_absolute_url }}" class="transition duration-[120ms] hover:text-white">{{ service.title }}</a></li>
         {% empty %}
           <li class="text-slate-500">Services are being updated.</li>
         {% endfor %}

@@ -12,16 +12,16 @@
   <div class="relative mx-auto grid max-w-6xl items-stretch gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-8 lg:py-20">
     {# ----- Form ----- #}
     <div class="mx-auto flex w-full max-w-lg flex-col justify-center">
-      <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-brand/5 sm:p-9">
+      <div class="glass rounded-[24px] p-7 sm:p-9">
         <a href="{% url 'core:home' %}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand">
           {% icon 'arrow-left' size=16 %} Back to site
         </a>
 
-        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-ink">Create your client account</h1>
+        <h1 class="mt-5 font-display text-3xl font-bold tracking-tight text-ink">Create your client account</h1>
         <p class="mt-2 text-sm text-slate-500">Book services, choose your agent and follow every appointment.</p>
 
         {% if form.non_field_errors %}
-          <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{{ form.non_field_errors }}</div>
+          <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error" role="alert">{{ form.non_field_errors }}</div>
         {% endif %}
 
         <form method="post" class="mt-6 space-y-4">
@@ -44,12 +44,12 @@
                   {{ field }}
                 {% endif %}
                 {% if field.help_text %}<div class="mt-1.5 text-xs leading-relaxed text-slate-400">{{ field.help_text|safe }}</div>{% endif %}
-                {% for error in field.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+                {% for error in field.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
               </div>
             {% endfor %}
           </div>
 
-          <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand/90">
+          <button type="submit" class="btn btn-primary w-full">
             Create account {% icon 'arrow-right' size=16 %}
           </button>
           <p class="text-center text-xs text-slate-400">Your details are only used to manage your bookings and enquiries.</p>
@@ -63,7 +63,7 @@
     </div>
 
     {# ----- Brand / value panel ----- #}
-    <div class="relative hidden overflow-hidden rounded-3xl bg-brand p-10 text-white lg:flex lg:flex-col lg:justify-between">
+    <div class="relative hidden overflow-hidden rounded-[24px] bg-brand p-10 text-white lg:flex lg:flex-col lg:justify-between">
       <div class="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-white/5 blur-3xl" aria-hidden="true"></div>
 
@@ -72,7 +72,7 @@
           {% icon 'sparkles' size=14 class='text-accent' %}
           Start in minutes
         </span>
-        <h2 class="mt-5 max-w-md text-4xl font-extrabold leading-tight tracking-tight">Your projects, neatly organised.</h2>
+        <h2 class="mt-5 max-w-md font-display text-4xl font-bold leading-tight tracking-tight">Your projects, neatly organised.</h2>
         <p class="mt-4 max-w-md leading-relaxed text-slate-300">One account gives you a clear view of every service you have booked with {{ company.business_name }}.</p>
 
         <ul class="mt-8 space-y-4 text-sm text-slate-200">

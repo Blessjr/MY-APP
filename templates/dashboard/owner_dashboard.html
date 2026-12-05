@@ -11,7 +11,7 @@
     <p class="mt-1 text-sm text-slate-500">Bookings, agents and activity across the company.</p>
   </div>
   <div class="flex flex-wrap gap-2">
-    <a href="{% url 'admin:siteconfig_sitesettings_change' 1 %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50">
+    <a href="{% url 'admin:siteconfig_sitesettings_change' company.pk %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50">
       {% icon 'gear' size=16 %} Website settings
     </a>
     <a href="{% url 'accounts:owner_reports' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50">

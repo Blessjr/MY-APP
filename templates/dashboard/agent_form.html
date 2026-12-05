@@ -15,7 +15,7 @@
   {% csrf_token %}
 
   {% if form.non_field_errors %}
-    <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ form.non_field_errors }}</div>
+    <div class="mb-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error">{{ form.non_field_errors }}</div>
   {% endif %}
 
   <div class="grid gap-5 sm:grid-cols-2">
@@ -33,7 +33,7 @@
           {{ field }}
         {% endif %}
         {% if field.help_text %}<p class="mt-1 text-xs text-slate-400">{{ field.help_text|safe }}</p>{% endif %}
-        {% for error in field.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+        {% for error in field.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
       </div>
     {% endfor %}
   </div>

@@ -5,15 +5,15 @@
 
 {% block dash_content %}
 <div>
-  <h1 class="text-2xl font-bold tracking-tight text-ink">Book a service</h1>
+  <h1 class="font-display text-2xl font-bold tracking-tight text-ink">Book a service</h1>
   <p class="mt-1 text-sm text-slate-500">Choose what you need, pick an agent, then select an available time.</p>
 </div>
 
-<form method="post" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+<form method="post" class="mt-6 rounded-lg border border-slate-200 bg-white p-6 shadow-rest sm:p-8">
   {% csrf_token %}
 
   {% if form.errors %}
-    <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+    <div class="mb-6 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error">
       {% for field in form %}{% for error in field.errors %}<p>{{ field.label }}: {{ error }}</p>{% endfor %}{% endfor %}
       {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
     </div>
@@ -50,26 +50,26 @@
 
     <div>
       <p class="mb-1.5 text-sm font-semibold text-ink" id="slots-label">Available times</p>
-      <div id="slots" class="rounded-xl border border-dashed border-slate-300 bg-surface p-4" role="group" aria-labelledby="slots-label" aria-live="polite">
+      <div id="slots" class="rounded-md border border-dashed border-slate-300 bg-surface p-4" role="group" aria-labelledby="slots-label" aria-live="polite">
         <p class="text-sm text-slate-500">Select a service and agent to see times.</p>
       </div>
-      <p id="slots-error" class="mt-1 hidden text-xs text-red-600" role="alert"></p>
+      <p id="slots-error" class="mt-1 hidden text-xs text-error" role="alert"></p>
     </div>
   </div>
 
   {{ form.scheduled_for }}
-  {% for error in form.scheduled_for.errors %}<p class="mt-2 text-xs text-red-600">{{ error }}</p>{% endfor %}
+  {% for error in form.scheduled_for.errors %}<p class="mt-2 text-xs text-error">{{ error }}</p>{% endfor %}
 
   <div class="mt-5">
     <label for="{{ form.notes.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Notes <span class="font-normal text-slate-400">(optional)</span></label>
     {{ form.notes }}
   </div>
 
-  <button type="submit" id="booking-submit" disabled class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-50">
+  <button type="submit" id="booking-submit" disabled class="btn btn-primary mt-6">
     Request booking {% icon 'arrow-right' size=16 %}
   </button>
   <p class="mt-2 text-xs text-slate-400">Your request is pending until the team confirms it.</p>
-  <noscript><p class="mt-2 text-xs text-red-600">JavaScript is required to load available times. Please enable it or contact us to book.</p></noscript>
+  <noscript><p class="mt-2 text-xs text-error">JavaScript is required to load available times. Please enable it or contact us to book.</p></noscript>
 </form>
 {% endblock %}
 
@@ -84,8 +84,8 @@
   const errorBox = document.getElementById("slots-error");
   const submitBtn = document.getElementById("booking-submit");
 
-  const idleButtonClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand hover:bg-brand hover:text-white";
-  const activeButtonClass = "rounded-lg border border-brand bg-brand px-3 py-2 text-sm font-semibold text-white";
+  const idleButtonClass = "rounded-full border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-ink transition duration-[120ms] hover:border-brand hover:bg-brand hover:text-white";
+  const activeButtonClass = "rounded-full border border-brand bg-brand px-3.5 py-2 text-sm font-semibold text-white shadow-brand/20";
 
   function syncSubmit() {
     if (submitBtn) submitBtn.disabled = !hidden || !hidden.value;
@@ -134,7 +134,18 @@
       return;
     }
 
-    setMessage("Loading times…");
+    if (hidden) hidden.value = "";
+    syncSubmit();
+    slotsBox.replaceChildren();
+    const skeletonGrid = document.createElement("div");
+    skeletonGrid.className = "flex flex-wrap gap-2";
+    skeletonGrid.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 4; i += 1) {
+      const bar = document.createElement("span");
+      bar.className = "skeleton h-9 w-16 rounded-full";
+      skeletonGrid.appendChild(bar);
+    }
+    slotsBox.appendChild(skeletonGrid);
     slotsBox.setAttribute("aria-busy", "true");
     try {
       const params = new URLSearchParams({ service, agent, date });

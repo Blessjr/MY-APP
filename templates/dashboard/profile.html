@@ -7,10 +7,10 @@
 <div class="flex flex-wrap items-end justify-between gap-4">
   <div>
     <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-strong">Account</p>
-    <h1 class="mt-1 text-2xl font-bold tracking-tight text-ink">Your profile</h1>
+    <h1 class="mt-1 font-display text-2xl font-bold tracking-tight text-ink">Your profile</h1>
     <p class="mt-1 text-sm text-slate-500">Update your details, photo and password.</p>
   </div>
-  <a href="{% url 'accounts:dashboard' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50">
+  <a href="{% url 'accounts:dashboard' %}" class="btn btn-secondary btn-sm">
     {% icon 'arrow-left' size=16 %} Back to overview
   </a>
 </div>
@@ -18,18 +18,18 @@
 <div class="mt-6 grid gap-6 lg:grid-cols-[300px_1fr]">
   {# ----- Summary card ----- #}
   <aside class="lg:sticky lg:top-24 lg:self-start">
-    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-rest">
       <div class="h-20 bg-gradient-to-br from-brand to-brand/80"></div>
       <div class="px-5 pb-5">
         <div class="-mt-9 flex items-end justify-between">
           {% if request.user.avatar %}
-            <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}" class="h-[4.5rem] w-[4.5rem] rounded-2xl border-4 border-white object-cover shadow-sm" width="72" height="72">
+            <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}" class="h-[4.5rem] w-[4.5rem] rounded-md border-4 border-white object-cover shadow-rest" width="72" height="72">
           {% else %}
-            <span class="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-2xl border-4 border-white bg-brand text-xl font-bold text-white shadow-sm" aria-hidden="true">{{ request.user.initials }}</span>
+            <span class="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-md border-4 border-white bg-brand text-xl font-bold text-white shadow-rest" aria-hidden="true">{{ request.user.initials }}</span>
           {% endif %}
           <span class="mb-1 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-strong">{{ request.user.get_role_display }}</span>
         </div>
-        <h2 class="mt-3 text-lg font-bold text-ink">{{ request.user.display_name }}</h2>
+        <h2 class="mt-3 font-display text-lg font-semibold text-ink">{{ request.user.display_name }}</h2>
         <p class="text-sm text-slate-500">@{{ request.user.username }}</p>
 
         <dl class="mt-4 space-y-2.5 text-sm">
@@ -61,43 +61,43 @@
       </div>
     </div>
 
-    <div class="mt-4 rounded-2xl border border-slate-200 bg-surface p-5">
-      <h2 class="text-sm font-bold text-ink">Need a hand?</h2>
+    <div class="mt-4 rounded-lg border border-slate-200 bg-surface p-5">
+      <h2 class="font-display text-sm font-semibold text-ink">Need a hand?</h2>
       <p class="mt-1 text-sm leading-relaxed text-slate-600">Our team can update account details or help with a booking.</p>
-      <a href="{% url 'enquiries:contact' %}" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand">Contact support {% icon 'arrow-right' size=14 %}</a>
+      <a href="{% url 'enquiries:contact' %}" class="group mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand">Contact support <span class="transition duration-[120ms] group-hover:translate-x-0.5">{% icon 'arrow-right' size=14 %}</span></a>
     </div>
   </aside>
 
   {# ----- Forms ----- #}
   <div class="space-y-6">
-    <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+    <section class="rounded-lg border border-slate-200 bg-white p-6 shadow-rest sm:p-7">
       <div class="flex items-start gap-3">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/5 text-brand">{% icon 'user' size=20 %}</span>
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand/5 text-brand">{% icon 'user' size=20 %}</span>
         <div>
-          <h2 class="text-lg font-bold text-ink">Personal details</h2>
+          <h2 class="font-display text-lg font-semibold text-ink">Personal details</h2>
           <p class="text-sm text-slate-500">This is how your name and contact details appear across the site.</p>
         </div>
       </div>
 
       {% if profile_form.non_field_errors %}
-        <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ profile_form.non_field_errors }}</div>
+        <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error">{{ profile_form.non_field_errors }}</div>
       {% endif %}
 
       <form method="post" enctype="multipart/form-data" class="mt-6 space-y-5">
         {% csrf_token %}
         <input type="hidden" name="update_profile" value="1">
 
-        <div class="flex flex-wrap items-center gap-5 rounded-xl border border-slate-200 bg-surface p-4">
+        <div class="flex flex-wrap items-center gap-5 rounded-md border border-slate-200 bg-surface p-4">
           {% if request.user.avatar %}
-            <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}" class="h-16 w-16 rounded-xl object-cover" width="64" height="64">
+            <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}" class="h-16 w-16 rounded-md object-cover" width="64" height="64">
           {% else %}
-            <span class="grid h-16 w-16 place-items-center rounded-xl bg-brand text-lg font-bold text-white" aria-hidden="true">{{ request.user.initials }}</span>
+            <span class="grid h-16 w-16 place-items-center rounded-md bg-brand text-lg font-bold text-white" aria-hidden="true">{{ request.user.initials }}</span>
           {% endif %}
           <div class="min-w-0 flex-1">
             <label for="{{ profile_form.avatar.id_for_label }}" class="mb-1 block text-sm font-semibold text-ink">Profile photo</label>
             {{ profile_form.avatar }}
             <p class="mt-1 text-xs text-slate-400">JPG, PNG or WebP. A square image works best.</p>
-            {% for error in profile_form.avatar.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.avatar.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         </div>
 
@@ -105,23 +105,23 @@
           <div>
             <label for="{{ profile_form.first_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">First name</label>
             {{ profile_form.first_name }}
-            {% for error in profile_form.first_name.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.first_name.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ profile_form.last_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Last name</label>
             {{ profile_form.last_name }}
-            {% for error in profile_form.last_name.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.last_name.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ profile_form.email.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Email</label>
             {{ profile_form.email }}
-            {% for error in profile_form.email.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.email.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ profile_form.phone.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Phone / WhatsApp</label>
             {{ profile_form.phone }}
             <p class="mt-1 text-xs text-slate-400">Include your country code so clients can reach you on WhatsApp.</p>
-            {% for error in profile_form.phone.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.phone.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         </div>
 
@@ -130,28 +130,28 @@
             <label for="{{ profile_form.bio.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Short bio</label>
             {{ profile_form.bio }}
             {% if profile_form.bio.help_text %}<p class="mt-1 text-xs text-slate-400">{{ profile_form.bio.help_text }}</p>{% endif %}
-            {% for error in profile_form.bio.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.bio.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         {% endif %}
 
         <div class="flex flex-wrap gap-3 border-t border-slate-100 pt-5">
-          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand/90">Save changes</button>
-          <a href="{% url 'accounts:profile' %}" class="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Reset</a>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+          <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Reset</a>
         </div>
       </form>
     </section>
 
-    <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+    <section class="rounded-lg border border-slate-200 bg-white p-6 shadow-rest sm:p-7">
       <div class="flex items-start gap-3">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/5 text-brand">{% icon 'shield' size=20 %}</span>
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand/5 text-brand">{% icon 'shield' size=20 %}</span>
         <div>
-          <h2 class="text-lg font-bold text-ink">Password</h2>
+          <h2 class="font-display text-lg font-semibold text-ink">Password</h2>
           <p class="text-sm text-slate-500">Use at least 8 characters and avoid passwords you use elsewhere.</p>
         </div>
       </div>
 
       {% if password_form.non_field_errors %}
-        <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ password_form.non_field_errors }}</div>
+        <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error">{{ password_form.non_field_errors }}</div>
       {% endif %}
 
       <form method="post" class="mt-6 space-y-5">
@@ -161,7 +161,7 @@
         <div>
           <label for="{{ password_form.old_password.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Current password</label>
           {{ password_form.old_password }}
-          {% for error in password_form.old_password.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+          {% for error in password_form.old_password.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
         </div>
 
         <div class="grid gap-5 sm:grid-cols-2">
@@ -174,7 +174,7 @@
                 <span data-icon-hide class="hidden">{% icon 'eye-off' size=18 %}</span>
               </button>
             </div>
-            {% for error in password_form.new_password1.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in password_form.new_password1.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ password_form.new_password2.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Confirm new password</label>
@@ -185,16 +185,16 @@
                 <span data-icon-hide class="hidden">{% icon 'eye-off' size=18 %}</span>
               </button>
             </div>
-            {% for error in password_form.new_password2.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in password_form.new_password2.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         </div>
 
         {% if password_form.new_password1.help_text %}
-          <div class="rounded-xl border border-slate-200 bg-surface px-4 py-3 text-xs leading-relaxed text-slate-500">{{ password_form.new_password1.help_text|safe }}</div>
+          <div class="rounded-md border border-slate-200 bg-surface px-4 py-3 text-xs leading-relaxed text-slate-500">{{ password_form.new_password1.help_text|safe }}</div>
         {% endif %}
 
         <div class="border-t border-slate-100 pt-5">
-          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand/90">Update password</button>
+          <button type="submit" class="btn btn-primary">Update password</button>
         </div>
       </form>
     </section>
