@@ -1,0 +1,4 @@
+# Windows production server dependencies.
+-r requirements.txt
+waitress==3.0.2
+psycopg[binary]==3.3.9

@@ -1,0 +1,87 @@
+{% load icons %}
+<footer class="mt-24 border-t border-slate-200 bg-brand text-slate-300">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
+    <div class="lg:col-span-1">
+      <h2 class="sr-only">{{ company.business_name }}</h2>
+      <div class="flex items-center gap-2.5">
+        {% if company.logo %}
+          <img src="{{ company.logo.url }}" alt="{{ company.business_name }}" class="h-9 w-auto brightness-0 invert">
+        {% else %}
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-white" aria-hidden="true">
+            <span class="text-sm font-bold">{{ company.business_name|slice:":1" }}</span>
+          </span>
+        {% endif %}
+        <span class="text-base font-bold text-white">{{ company.business_name }}</span>
+      </div>
+      {% if company.motto %}
+        <p class="mt-4 text-sm leading-relaxed text-slate-400">{{ company.motto }}</p>
+      {% endif %}
+      {% if company.social_links %}
+        <div class="mt-6 flex flex-wrap gap-3">
+          {% for link in company.social_links %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/30 hover:text-white">
+              {{ link.label }}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="{% url 'core:home' %}" class="hover:text-white">Home</a></li>
+        <li><a href="{% url 'core:about' %}" class="hover:text-white">About us</a></li>
+        <li><a href="{% url 'services:list' %}" class="hover:text-white">Services</a></li>
+        <li><a href="{% url 'enquiries:contact' %}" class="hover:text-white">Contact</a></li>
+        {% if request.user.is_authenticated %}
+          <li><a href="{% url 'accounts:dashboard' %}" class="hover:text-white">Dashboard</a></li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}" class="hover:text-white">Sign in</a></li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {% for service in footer_services %}
+          <li><a href="{{ service.get_absolute_url }}" class="hover:text-white">{{ service.title }}</a></li>
+        {% empty %}
+          <li class="text-slate-500">Services are being updated.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Get in touch</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        {% for contact in contacts %}
+          <li class="flex items-start gap-2.5">
+            <span class="mt-0.5 text-accent-strong">{% icon contact.kind size=16 %}</span>
+            {% if contact.link %}
+              <a href="{{ contact.link }}"{% if contact.is_whatsapp_link %} target="_blank" rel="noopener noreferrer"{% endif %} class="hover:text-white">{{ contact.value }}{% if contact.is_whatsapp_link %} <span class="text-xs text-slate-500">(WhatsApp)</span>{% endif %}</a>
+            {% else %}
+              <span>{{ contact.value }}</span>
+            {% endif %}
+          </li>
+        {% empty %}
+          <li class="text-slate-500">Contact details are being updated.</li>
+        {% endfor %}
+        {% for location in locations %}
+          <li class="flex items-start gap-2.5">
+            <span class="mt-0.5 text-accent-strong">{% icon 'pin' size=16 %}</span>
+            <span>{{ location.single_line }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>&copy; {% now "Y" %} {{ company.business_name }}. All rights reserved.</p>
+      {% if company.tagline %}<p>{{ company.tagline }}</p>{% endif %}
+    </div>
+  </div>
+</footer>

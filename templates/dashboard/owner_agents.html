@@ -1,0 +1,83 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load icons %}
+
+{% block dash_title %}Agents{% endblock %}
+
+{% block dash_content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-strong">Owner dashboard</p>
+    <h1 class="mt-1 text-2xl font-bold tracking-tight text-ink">Agents</h1>
+    <p class="mt-1 text-sm text-slate-500">Create accounts, assign services and manage working hours.</p>
+  </div>
+  <a href="{% url 'accounts:owner_agent_create' %}" class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand/90">
+    {% icon 'users' size=16 %} Add agent
+  </a>
+</div>
+
+<div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+  <table class="min-w-full divide-y divide-slate-100 text-sm">
+    <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <tr>
+        <th class="px-5 py-3">Agent</th>
+        <th class="px-5 py-3">Services</th>
+        <th class="px-5 py-3 text-center">Open</th>
+        <th class="px-5 py-3 text-center">Total</th>
+        <th class="px-5 py-3">Status</th>
+        <th class="px-5 py-3 text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for agent in agents %}
+        <tr>
+          <td class="px-5 py-4">
+            <p class="font-semibold text-ink">{{ agent.display_name }}{% if agent == request.user %} <span class="text-xs font-normal text-slate-400">(you)</span>{% endif %}</p>
+            <p class="text-xs text-slate-400">{{ agent.email|default:agent.username }}</p>
+            {% if agent.phone %}
+              {% if agent.whatsapp_href %}
+                <a href="{{ agent.whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline">{% icon 'whatsapp' size=12 %} {{ agent.phone }}</a>
+              {% else %}
+                <p class="text-xs text-slate-400">{{ agent.phone }}</p>
+              {% endif %}
+            {% endif %}
+          </td>
+          <td class="px-5 py-4">
+            <div class="flex flex-wrap gap-1">
+              {% for service in agent.services.all %}
+                <span class="rounded-full bg-surface px-2 py-0.5 text-[11px] font-medium text-slate-600">{{ service.title }}</span>
+              {% empty %}
+                <span class="text-xs text-slate-400">None assigned</span>
+              {% endfor %}
+            </div>
+          </td>
+          <td class="px-5 py-4 text-center font-semibold text-amber-600">{{ agent.open_bookings }}</td>
+          <td class="px-5 py-4 text-center font-semibold text-ink">{{ agent.total_bookings }}</td>
+          <td class="px-5 py-4">
+            {% if agent.is_active %}
+              <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">Active</span>
+            {% else %}
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">Inactive</span>
+            {% endif %}
+          </td>
+          <td class="px-5 py-4">
+            <div class="flex flex-wrap justify-end gap-1.5">
+              <a href="{% url 'accounts:owner_agent_edit' agent.pk %}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</a>
+              <a href="{% url 'accounts:owner_agent_schedule' agent.pk %}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Schedule</a>
+              {% if agent != request.user %}
+                <form method="post" action="{% url 'accounts:owner_agent_toggle' agent.pk %}" data-confirm="{% if agent.is_active %}Deactivate {{ agent.display_name }}? They will no longer be able to sign in.{% else %}Reactivate {{ agent.display_name }}?{% endif %}">
+                  {% csrf_token %}
+                  <button type="submit" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold {% if agent.is_active %}text-red-600 hover:bg-red-50{% else %}text-emerald-700 hover:bg-emerald-50{% endif %}">
+                    {% if agent.is_active %}Deactivate{% else %}Reactivate{% endif %}
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="px-5 py-12 text-center text-slate-500">No agents yet. Add your first agent to get started.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

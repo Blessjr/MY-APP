@@ -1,0 +1,63 @@
+{% load static assets %}<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}{{ company.business_name }}{% if company.tagline %} — {{ company.tagline }}{% endif %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ company.short_description|default:company.tagline }}{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% block robots %}<meta name="robots" content="index,follow">{% endblock %}
+  {% include "partials/seo_meta.html" %}
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="{% url 'django.contrib.sitemaps.views.sitemap' %}">
+
+  {% if company.favicon %}
+    <link rel="icon" href="{{ company.favicon.url }}">
+  {% else %}
+    <link rel="icon" href="{% asset 'img/favicon.svg' %}" type="image/svg+xml">
+  {% endif %}
+
+  {# Brand palette comes from SiteSettings, so admin changes re-theme the company. #}
+  <style>
+    :root {
+      --brand: {{ company.primary_color }};
+      --accent: {{ company.accent_color }};
+      /* Fallback for text-on-white; replaced below when color-mix is supported. */
+      --accent-strong: {{ company.accent_color }};
+      --surface: {{ company.surface_color }};
+      --ink: {{ company.text_color }};
+    }
+    @supports (color: color-mix(in srgb, red 50%, black)) {
+      :root { --accent-strong: color-mix(in srgb, {{ company.accent_color }} 62%, #000); }
+    }
+  </style>
+
+  <link rel="stylesheet" href="{% asset 'css/site.css' %}">
+  <script src="{% asset 'js/main.js' %}" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-white text-ink antialiased selection:bg-accent/20">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+    Skip to content
+  </a>
+
+  {% include "partials/nav.html" %}
+
+  {% if messages %}
+    <div class="mx-auto mt-4 max-w-3xl space-y-2 px-4" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="rounded-xl border px-4 py-3 text-sm{% if 'error' in message.tags %} border-red-200 bg-red-50 text-red-800{% elif 'warning' in message.tags %} border-amber-200 bg-amber-50 text-amber-900{% elif 'success' in message.tags %} border-emerald-200 bg-emerald-50 text-emerald-800{% else %} border-slate-200 bg-slate-50 text-slate-700{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

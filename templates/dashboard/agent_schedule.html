@@ -1,0 +1,117 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load icons %}
+
+{% block dash_title %}Schedule{% endblock %}
+
+{% block dash_content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-strong">{% if request.user.is_owner %}Owner dashboard{% else %}Agent dashboard{% endif %}</p>
+    <h1 class="mt-1 text-2xl font-bold tracking-tight text-ink">Working schedule</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      {% if request.user.is_owner and target != request.user %}
+        Editing hours for <strong>{{ target.display_name }}</strong>.
+      {% else %}
+        These hours decide which time slots clients can book.
+      {% endif %}
+    </p>
+  </div>
+
+  {% if request.user.is_owner %}
+    <form method="get" class="flex items-end gap-2">
+      <select name="agent" class="!w-auto">
+        {% for a in agents %}
+          <option value="{{ a.id }}" {% if a.id == target.id %}selected{% endif %}>{{ a.display_name }}</option>
+        {% endfor %}
+      </select>
+      <button class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600">Switch</button>
+    </form>
+  {% endif %}
+</div>
+
+<form method="post" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+  {% csrf_token %}
+  {{ formset.management_form }}
+
+  {% if formset.non_form_errors %}
+    <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ formset.non_form_errors }}</div>
+  {% endif %}
+
+  <div class="space-y-3">
+    {% for form in formset %}
+      <div class="grid items-end gap-3 rounded-xl border border-slate-200 bg-surface p-3 sm:grid-cols-[1.3fr_0.8fr_0.8fr_auto_auto]">
+        {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+        <div>
+          <label for="{{ form.weekday.id_for_label }}" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Day</label>
+          {{ form.weekday }}
+        </div>
+        <div>
+          <label for="{{ form.start_time.id_for_label }}" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">From</label>
+          {{ form.start_time }}
+        </div>
+        <div>
+          <label for="{{ form.end_time.id_for_label }}" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">To</label>
+          {{ form.end_time }}
+        </div>
+        <div class="flex items-center gap-2 pb-2">
+          {{ form.is_active }}
+          <span class="text-xs font-medium text-slate-600">Active</span>
+        </div>
+        {% if formset.can_delete %}
+          <div class="flex items-center gap-2 pb-2 text-xs text-slate-500">
+            {{ form.DELETE }}
+            <span>Remove</span>
+          </div>
+        {% endif %}
+        {% for error in form.errors.values %}<p class="text-xs text-red-600">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <button type="submit" name="save_schedule" value="1" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand/90">
+    Save working hours
+  </button>
+</form>
+
+<div class="mt-6 grid gap-6 sm:grid-cols-2">
+  <div class="rounded-2xl border border-slate-200 bg-white p-6">
+    <h2 class="text-sm font-bold text-ink">Add time off</h2>
+    <form method="post" class="mt-4 space-y-3">
+      {% csrf_token %}
+      {% if time_off_form.non_field_errors %}
+        <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ time_off_form.non_field_errors }}</div>
+      {% endif %}
+      <div>
+        <label for="{{ time_off_form.start_date.id_for_label }}" class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">From</label>
+        {{ time_off_form.start_date }}
+        {% for error in time_off_form.start_date.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+      </div>
+      <div>
+        <label for="{{ time_off_form.end_date.id_for_label }}" class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">To</label>
+        {{ time_off_form.end_date }}
+        {% for error in time_off_form.end_date.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+      </div>
+      <div>
+        <label for="{{ time_off_form.reason.id_for_label }}" class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Reason</label>
+        {{ time_off_form.reason }}
+        {% for error in time_off_form.reason.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+      </div>
+      <button type="submit" name="add_time_off" value="1" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-ink hover:bg-slate-50">Add</button>
+    </form>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-6">
+    <h2 class="text-sm font-bold text-ink">Scheduled time off</h2>
+    <ul class="mt-4 divide-y divide-slate-100 text-sm">
+      {% for off in time_off %}
+        <li class="flex items-center justify-between py-2.5">
+          <span class="text-slate-600">{{ off.start_date|date:"j M Y" }} – {{ off.end_date|date:"j M Y" }}</span>
+          <span class="text-xs text-slate-400">{{ off.reason|default:"—" }}</span>
+        </li>
+      {% empty %}
+        <li class="py-3 text-slate-500">No time off scheduled.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

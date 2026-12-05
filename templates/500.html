@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Something went wrong — NOVENTIQ Technologies</title>
+  {# Deliberately standalone: this page must render even if the database or app context fails. #}
+  <style>
+    :root {
+      --brand: #0a1f44;
+      --accent: #c8963e;
+      --accent-strong: #8a6420;
+      --surface: #f7f4ee;
+      --ink: #0f1420;
+    }
+  </style>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+</head>
+<body class="min-h-screen bg-surface text-ink antialiased">
+  <main class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-6 py-20 text-center">
+    <a href="{% url 'core:home' %}" class="flex items-center gap-2.5" aria-label="NOVENTIQ Technologies — home">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-sm font-bold text-white" aria-hidden="true">N</span>
+      <span class="text-lg font-bold tracking-tight text-ink">NOVENTIQ Technologies</span>
+    </a>
+
+    <p class="mt-12 text-sm font-bold uppercase tracking-[0.2em] text-accent-strong">500</p>
+    <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">Something went wrong</h1>
+    <p class="mt-4 max-w-md text-slate-600">
+      We hit an unexpected error while loading this page. Please try again in a moment.
+      If it keeps happening, contact us and we will look into it.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{% url 'core:home' %}" class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand/90">
+        Back home
+      </a>
+      <a href="{% url 'enquiries:contact' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-slate-50">
+        Contact us
+      </a>
+    </div>
+
+    <p class="mt-12 text-xs text-slate-400">Error reference: 500 · NOVENTIQ Technologies</p>
+  </main>
+</body>
+</html>

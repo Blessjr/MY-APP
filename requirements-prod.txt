@@ -1,0 +1,5 @@
+# Production-only dependencies (Linux host).
+# SQLite works for small deployments; install these when you switch to Postgres.
+-r requirements.txt
+gunicorn==23.0.0
+psycopg[binary]==3.2.9

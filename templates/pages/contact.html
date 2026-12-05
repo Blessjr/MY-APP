@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load icons %}
+
+{% block title %}Contact — {{ company.business_name }}{% endblock %}
+{% block description %}Get in touch with {{ company.business_name }}. Message us on WhatsApp, send an email or visit one of our offices.{% endblock %}
+
+{% block content %}
+{# ---------- Hero ---------- #}
+<section class="relative overflow-hidden border-b border-slate-200 bg-surface">
+  <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      <div data-reveal>
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-accent-strong">Contact</span>
+        <h1 class="mt-3 max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">Let's talk about your project.</h1>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">Tell us what you're trying to build or fix. Send a message, chat on WhatsApp, or visit us — we'll come back with a clear answer.</p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          {% if company.primary_whatsapp %}
+            <a href="{{ company.primary_whatsapp.whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+              {% icon 'whatsapp' size=17 %} Chat on WhatsApp
+            </a>
+          {% elif company.primary_phone %}
+            <a href="{{ company.primary_phone.whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+              {% icon 'whatsapp' size=17 %} Chat on WhatsApp
+            </a>
+          {% endif %}
+          {% if company.primary_email %}
+            <a href="{{ company.primary_email.href }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:border-slate-400 hover:bg-slate-50">
+              {% icon 'email' size=17 %} Email us
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1" data-reveal>
+        {% for contact in contacts %}
+          <a href="{{ contact.link }}"{% if contact.is_whatsapp_link %} target="_blank" rel="noopener noreferrer"{% endif %} class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl {% if contact.kind == 'whatsapp' or contact.kind == 'phone' %}bg-emerald-50 text-emerald-700{% else %}bg-brand/5 text-brand{% endif %}">
+              {% icon contact.kind size=19 %}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ contact.get_kind_display }}{% if contact.label %} · {{ contact.label }}{% endif %}</span>
+              <span class="block truncate text-sm font-semibold text-ink">{{ contact.value }}</span>
+            </span>
+            <span class="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-brand">{% icon 'arrow-right' size=16 %}</span>
+          </a>
+        {% empty %}
+          <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-500 sm:col-span-2">Contact details are being updated.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- Form & details ---------- #}
+<section class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-20">
+  <div>
+    {% if sent %}
+      <div class="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-800" role="status">
+        <span class="mt-0.5 text-emerald-600">{% icon 'check' size=18 %}</span>
+        <span><strong class="font-semibold">Thanks — your message was received.</strong> We'll be in touch shortly.</span>
+      </div>
+    {% endif %}
+
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <h2 class="text-2xl font-bold tracking-tight text-ink">Send us a message</h2>
+      <p class="mt-1.5 text-sm text-slate-500">Fill in the form and we'll reply as soon as possible.</p>
+
+      <form method="post" action="{% url 'enquiries:contact' %}{% if request.GET.source %}?source={{ request.GET.source|urlencode }}{% endif %}" novalidate class="mt-6 space-y-5">
+        {% csrf_token %}
+        {{ form.company }}
+
+        {% if form.non_field_errors %}
+          <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Name</label>
+            {{ form.name }}
+            {% for error in form.name.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label for="{{ form.email.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Email</label>
+            {{ form.email }}
+            {% for error in form.email.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label for="{{ form.phone.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Phone <span class="font-normal text-slate-400">(optional)</span></label>
+            {{ form.phone }}
+            {% for error in form.phone.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label for="{{ form.service.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Service <span class="font-normal text-slate-400">(optional)</span></label>
+            {{ form.service }}
+            {% for error in form.service.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <label for="{{ form.message.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Message</label>
+          {{ form.message }}
+          {% for error in form.message.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand/90">
+            Send message {% icon 'arrow-right' size=16 %}
+          </button>
+          <p class="text-xs text-slate-400">We only use your details to reply to this enquiry.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {# ----- Details ----- #}
+  <aside class="space-y-5">
+    <div class="rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
+      <span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-600 text-white">{% icon 'whatsapp' size=20 %}</span>
+      <h2 class="mt-4 text-lg font-bold text-emerald-950">Prefer WhatsApp?</h2>
+      <p class="mt-1.5 text-sm leading-relaxed text-emerald-900">Message us directly and keep the whole conversation in one place.</p>
+      {% if company.primary_whatsapp %}
+        <a href="{{ company.primary_whatsapp.whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700">
+          Start a chat {% icon 'arrow-right' size=15 %}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="rounded-3xl border border-slate-200 bg-white p-6">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Reach us directly</h2>
+      <ul class="mt-4 space-y-2">
+        {% for contact in contacts %}
+          <li>
+            <a href="{{ contact.link }}"{% if contact.is_whatsapp_link %} target="_blank" rel="noopener noreferrer"{% endif %} class="flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-surface">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg {% if contact.kind == 'whatsapp' or contact.kind == 'phone' %}bg-emerald-50 text-emerald-700{% else %}bg-brand/5 text-brand{% endif %}">{% icon contact.kind size=18 %}</span>
+              <span class="min-w-0">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ contact.get_kind_display }}{% if contact.label %} · {{ contact.label }}{% endif %}</span>
+                <span class="block truncate text-sm font-semibold text-ink">{{ contact.value }}</span>
+                {% if contact.is_whatsapp_link %}<span class="text-[11px] font-medium text-emerald-700">Opens WhatsApp</span>{% endif %}
+              </span>
+            </a>
+          </li>
+        {% empty %}
+          <li class="text-sm text-slate-500">Contact details are being updated.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if locations %}
+      <div class="rounded-3xl border border-slate-200 bg-white p-6">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Locations</h2>
+        <ul class="mt-4 space-y-4">
+          {% for location in locations %}
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-accent-strong">{% icon 'pin' size=16 %}</span>
+              <div>
+                {% if location.label %}<p class="text-sm font-semibold text-ink">{{ location.label }}</p>{% endif %}
+                <p class="text-sm leading-relaxed text-slate-600">{{ location.single_line }}</p>
+                {% if location.maps_url %}
+                  <a href="{{ location.maps_url }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline">Open map {% icon 'arrow-right' size=12 %}</a>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if company.opening_hours %}
+      <div class="rounded-3xl border border-slate-200 bg-surface p-6">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Opening hours</h2>
+        <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">{{ company.opening_hours }}</p>
+      </div>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

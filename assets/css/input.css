@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Files Tailwind should scan for class names. Paths are relative to this file. */
+@source "../../templates/**/*.html";
+@source "../../apps/**/*.py";
+@source "../../static/js/**/*.js";
+
+/*
+ * Brand colours resolve from CSS custom properties injected in base.html,
+ * which come from SiteSettings. Editing colours in admin re-themes the site
+ * without a rebuild.
+ */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Fallbacks used if the DB has no settings yet. */
+@layer base {
+  :root {
+    --brand: #0a1f44;
+    --accent: #c8963e;
+    /* Darker gold for small text/graphics on light backgrounds (WCAG AA). */
+    --accent-strong: #8a6420;
+    --surface: #f7f4ee;
+    --ink: #0f1420;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  /* The header is sticky; keep in-page anchors (#main, #slots…) clear of it. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  /* Django renders form fields bare, so style them once here. */
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="tel"],
+  form input[type="url"],
+  form input[type="number"],
+  form input[type="password"],
+  form input[type="search"],
+  form input[type="date"],
+  form input[type="time"],
+  form input[type="datetime-local"],
+  form input[type="month"],
+  form input[type="week"],
+  form textarea,
+  form select {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-ink shadow-sm transition placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+  }
+
+  form input[type="checkbox"],
+  form input[type="radio"] {
+    @apply h-4 w-4 rounded border-slate-300 accent-brand focus:ring-2 focus:ring-brand/30 focus:ring-offset-1;
+  }
+
+  form input[type="file"] {
+    @apply w-full cursor-pointer rounded-xl border border-slate-300 bg-white text-sm text-slate-500 shadow-sm file:mr-4 file:cursor-pointer file:border-0 file:bg-surface file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-brand hover:file:bg-slate-100;
+  }
+
+  form input[aria-invalid="true"],
+  form textarea[aria-invalid="true"] {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+
+  /* Visible keyboard focus for links and buttons; fields get a ring instead. */
+  :where(a, button, [role="button"], summary):focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+}
+
+/* Scroll reveal: only hide when JS has confirmed it can animate. */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+html.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load icons %}
+
+{% block title %}Page not found — {{ company.business_name }}{% endblock %}
+{% block description %}The page you were looking for could not be found.{% endblock %}
+
+{% block content %}
+<section class="mx-auto flex max-w-3xl flex-col items-center px-4 py-28 text-center sm:px-6">
+  <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent-strong">404</p>
+  <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">We couldn't find that page</h1>
+  <p class="mt-4 max-w-md text-slate-600">The link may be broken or the page may have moved. Try the homepage or get in touch.</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href="{% url 'core:home' %}" class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white">
+      Back home {% icon 'arrow-right' size=16 %}
+    </a>
+    <a href="{% url 'enquiries:contact' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-ink">
+      Contact us
+    </a>
+  </div>
+</section>
+{% endblock %}
