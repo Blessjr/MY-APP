@@ -63,7 +63,7 @@
               <a href="{% url 'accounts:owner_reports' %}" {% if name == 'owner_reports' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'owner_reports' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'chart' size=16 %} Reports
               </a>
-              <a href="{% url 'admin:siteconfig_sitesettings_change' 1 %}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
+              <a href="{% url 'admin:siteconfig_sitesettings_change' company.pk %}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
                 {% icon 'gear' size=16 %} Website settings
               </a>
             {% endif %}

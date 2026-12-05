@@ -77,12 +77,12 @@
           <td class="px-4 py-4">
             <div class="flex flex-wrap justify-end gap-1.5">
               {% if booking.status == 'pending' %}
-                <form method="post" action="{% url 'bookings:set_status' booking.reference %}">{% csrf_token %}<input type="hidden" name="status" value="confirmed"><button class="rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">Confirm</button></form>
+                <form method="post" action="{% url 'bookings:set_status' booking.reference %}">{% csrf_token %}<input type="hidden" name="status" value="confirmed"><button class="rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white" aria-label="Confirm booking {{ booking.reference }}">Confirm</button></form>
               {% elif booking.status == 'confirmed' %}
-                <form method="post" action="{% url 'bookings:set_status' booking.reference %}">{% csrf_token %}<input type="hidden" name="status" value="completed"><button class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white">Complete</button></form>
+                <form method="post" action="{% url 'bookings:set_status' booking.reference %}">{% csrf_token %}<input type="hidden" name="status" value="completed"><button class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white" aria-label="Complete booking {{ booking.reference }}">Complete</button></form>
               {% endif %}
               {% if booking.status == 'pending' or booking.status == 'confirmed' %}
-                <form method="post" action="{% url 'bookings:set_status' booking.reference %}" data-confirm="Cancel this booking?">{% csrf_token %}<input type="hidden" name="status" value="cancelled"><button class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-600">Cancel</button></form>
+                <form method="post" action="{% url 'bookings:set_status' booking.reference %}" data-confirm="Cancel this booking?">{% csrf_token %}<input type="hidden" name="status" value="cancelled"><button class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-600" aria-label="Cancel booking {{ booking.reference }}">Cancel</button></form>
               {% endif %}
             </div>
           </td>

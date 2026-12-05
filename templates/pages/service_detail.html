@@ -40,7 +40,7 @@
     {% if service.price_from %}
       <div class="mt-8 rounded-xl border border-slate-200 bg-surface px-5 py-4">
         <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Starting from</p>
-        <p class="mt-1 text-2xl font-bold text-ink">{{ service.price_from }}</p>
+        <p class="mt-1 text-2xl font-bold text-ink">{{ company.currency }} {{ service.price_from }}</p>
       </div>
     {% endif %}
   </article>
