@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "cloudflare": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "computedHash": "b152ac907608cda7de4f67414315908d62583d50c83e182321cc52dc4f2a5850",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
+    "design-mobile-apps": {
+      "commit": "f47b51b1bccec1eb6394709edd0230db0c32863f",
+      "computedHash": "ef64eb13dcd896f2c264aced259581b42d67b907860f18e714ae0a6fb695aac9",
+      "skillPath": "skills/design-mobile-apps/SKILL.md",
+      "source": "designed-by-ai/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "neon": {
+      "commit": "c8a07aa24151d9bfec2013702360e84607be50e0",
+      "computedHash": "01d98c7c4351991f0ee9c2893d5b3a6dd08d6bf13631c04c21e16a31ff64f9d5",
+      "skillPath": "skills/neon/SKILL.md",
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
+    },
+    "skill-creator": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
