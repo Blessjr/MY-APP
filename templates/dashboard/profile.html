@@ -80,7 +80,7 @@
       </div>
 
       {% if profile_form.non_field_errors %}
-        <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ profile_form.non_field_errors }}</div>
+        <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error">{{ profile_form.non_field_errors }}</div>
       {% endif %}
 
       <form method="post" enctype="multipart/form-data" class="mt-6 space-y-5">
@@ -97,7 +97,7 @@
             <label for="{{ profile_form.avatar.id_for_label }}" class="mb-1 block text-sm font-semibold text-ink">Profile photo</label>
             {{ profile_form.avatar }}
             <p class="mt-1 text-xs text-slate-400">JPG, PNG or WebP. A square image works best.</p>
-            {% for error in profile_form.avatar.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.avatar.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         </div>
 
@@ -105,23 +105,23 @@
           <div>
             <label for="{{ profile_form.first_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">First name</label>
             {{ profile_form.first_name }}
-            {% for error in profile_form.first_name.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.first_name.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ profile_form.last_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Last name</label>
             {{ profile_form.last_name }}
-            {% for error in profile_form.last_name.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.last_name.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ profile_form.email.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Email</label>
             {{ profile_form.email }}
-            {% for error in profile_form.email.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.email.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ profile_form.phone.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Phone / WhatsApp</label>
             {{ profile_form.phone }}
             <p class="mt-1 text-xs text-slate-400">Include your country code so clients can reach you on WhatsApp.</p>
-            {% for error in profile_form.phone.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.phone.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         </div>
 
@@ -130,7 +130,7 @@
             <label for="{{ profile_form.bio.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Short bio</label>
             {{ profile_form.bio }}
             {% if profile_form.bio.help_text %}<p class="mt-1 text-xs text-slate-400">{{ profile_form.bio.help_text }}</p>{% endif %}
-            {% for error in profile_form.bio.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in profile_form.bio.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         {% endif %}
 
@@ -151,7 +151,7 @@
       </div>
 
       {% if password_form.non_field_errors %}
-        <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ password_form.non_field_errors }}</div>
+        <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error">{{ password_form.non_field_errors }}</div>
       {% endif %}
 
       <form method="post" class="mt-6 space-y-5">
@@ -161,7 +161,7 @@
         <div>
           <label for="{{ password_form.old_password.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Current password</label>
           {{ password_form.old_password }}
-          {% for error in password_form.old_password.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+          {% for error in password_form.old_password.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
         </div>
 
         <div class="grid gap-5 sm:grid-cols-2">
@@ -174,7 +174,7 @@
                 <span data-icon-hide class="hidden">{% icon 'eye-off' size=18 %}</span>
               </button>
             </div>
-            {% for error in password_form.new_password1.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in password_form.new_password1.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
           <div>
             <label for="{{ password_form.new_password2.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Confirm new password</label>
@@ -185,7 +185,7 @@
                 <span data-icon-hide class="hidden">{% icon 'eye-off' size=18 %}</span>
               </button>
             </div>
-            {% for error in password_form.new_password2.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in password_form.new_password2.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
         </div>
 

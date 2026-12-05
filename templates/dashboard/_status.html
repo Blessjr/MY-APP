@@ -1,9 +1,9 @@
 {% if booking.status == 'completed' %}
-  <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">{{ booking.get_status_display }}</span>
+  <span class="inline-flex items-center rounded-full bg-success-subtle px-2.5 py-1 text-[11px] font-semibold text-success">{{ booking.get_status_display }}</span>
 {% elif booking.status == 'confirmed' %}
-  <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">{{ booking.get_status_display }}</span>
+  <span class="inline-flex items-center rounded-full bg-info-subtle px-2.5 py-1 text-[11px] font-semibold text-info">{{ booking.get_status_display }}</span>
 {% elif booking.status == 'cancelled' %}
   <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">{{ booking.get_status_display }}</span>
 {% else %}
-  <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">{{ booking.get_status_display }}</span>
+  <span class="inline-flex items-center rounded-full bg-warning-subtle px-2.5 py-1 text-[11px] font-semibold text-warning">{{ booking.get_status_display }}</span>
 {% endif %}

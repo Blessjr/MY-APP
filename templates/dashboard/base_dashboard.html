@@ -9,47 +9,47 @@
   <div class="grid gap-8 lg:grid-cols-[250px_1fr]">
 
     <aside class="lg:sticky lg:top-24 lg:self-start">
-      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-rest">
         <div class="bg-gradient-to-br from-brand to-brand/85 px-4 py-5 text-white">
           <div class="flex items-center gap-3">
             {% if request.user.avatar %}
-              <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}" class="h-11 w-11 rounded-xl object-cover ring-2 ring-white/20" width="44" height="44">
+              <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}" class="h-11 w-11 rounded-md object-cover ring-2 ring-white/20" width="44" height="44">
             {% else %}
-              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-sm font-bold ring-2 ring-white/15" aria-hidden="true">{{ request.user.initials }}</span>
+              <span class="grid h-11 w-11 place-items-center rounded-md bg-white/10 text-sm font-bold ring-2 ring-white/15" aria-hidden="true">{{ request.user.initials }}</span>
             {% endif %}
             <div class="min-w-0">
               <p class="truncate text-sm font-bold">{{ request.user.display_name }}</p>
               <p class="text-[11px] font-semibold uppercase tracking-wider text-accent">{{ request.user.get_role_display }}</p>
             </div>
           </div>
-          <a href="{% url 'accounts:profile' %}" class="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">
+          <a href="{% url 'accounts:profile' %}" class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15 transition duration-[120ms] hover:bg-white/20">
             {% icon 'user' size=13 %} Edit profile
           </a>
         </div>
 
         <nav class="flex flex-col gap-0.5 p-3" aria-label="Dashboard">
           {% with name=request.resolver_match.url_name %}
-            <a href="{% url 'accounts:dashboard' %}" {% if name == 'client_dashboard' or name == 'agent_dashboard' or name == 'owner_dashboard' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'client_dashboard' or name == 'agent_dashboard' or name == 'owner_dashboard' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+            <a href="{% url 'accounts:dashboard' %}" {% if name == 'client_dashboard' or name == 'agent_dashboard' or name == 'owner_dashboard' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'client_dashboard' or name == 'agent_dashboard' or name == 'owner_dashboard' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
               {% icon 'grid' size=16 %} Overview
             </a>
 
             {% if request.user.is_client %}
-              <a href="{% url 'bookings:new' %}" {% if name == 'new' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'new' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'bookings:new' %}" {% if name == 'new' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'new' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'calendar' size=16 %} Book a service
               </a>
-              <a href="{% url 'bookings:mine' %}" {% if name == 'mine' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'mine' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'bookings:mine' %}" {% if name == 'mine' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'mine' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'briefcase' size=16 %} My bookings
               </a>
             {% endif %}
 
             {% if request.user.can_act_as_agent %}
-              <a href="{% url 'bookings:agent_list' %}" {% if name == 'agent_list' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'agent_list' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'bookings:agent_list' %}" {% if name == 'agent_list' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'agent_list' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'briefcase' size=16 %} Bookings
               </a>
-              <a href="{% url 'accounts:schedule' %}" {% if name == 'schedule' or name == 'owner_agent_schedule' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'schedule' or name == 'owner_agent_schedule' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'accounts:schedule' %}" {% if name == 'schedule' or name == 'owner_agent_schedule' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'schedule' or name == 'owner_agent_schedule' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'clock' size=16 %} My schedule
               </a>
-              <a href="{% url 'accounts:activities' %}" {% if name == 'activities' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'activities' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'accounts:activities' %}" {% if name == 'activities' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'activities' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'chart' size=16 %} Activity log
               </a>
             {% endif %}
@@ -57,27 +57,27 @@
             {% if request.user.is_owner %}
               <div class="my-2 border-t border-slate-100"></div>
               <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Owner</p>
-              <a href="{% url 'accounts:owner_agents' %}" {% if name == 'owner_agents' or name == 'owner_agent_edit' or name == 'owner_agent_create' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'owner_agents' or name == 'owner_agent_edit' or name == 'owner_agent_create' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'accounts:owner_agents' %}" {% if name == 'owner_agents' or name == 'owner_agent_edit' or name == 'owner_agent_create' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'owner_agents' or name == 'owner_agent_edit' or name == 'owner_agent_create' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'users' size=16 %} Agents
               </a>
-              <a href="{% url 'accounts:owner_reports' %}" {% if name == 'owner_reports' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'owner_reports' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+              <a href="{% url 'accounts:owner_reports' %}" {% if name == 'owner_reports' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'owner_reports' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
                 {% icon 'chart' size=16 %} Reports
               </a>
-              <a href="{% url 'admin:siteconfig_sitesettings_change' company.pk %}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
+              <a href="{% url 'admin:siteconfig_sitesettings_change' company.pk %}" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
                 {% icon 'gear' size=16 %} Website settings
               </a>
             {% endif %}
 
             <div class="my-2 border-t border-slate-100"></div>
-            <a href="{% url 'accounts:profile' %}" {% if name == 'profile' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium {% if name == 'profile' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
+            <a href="{% url 'accounts:profile' %}" {% if name == 'profile' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'profile' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
               {% icon 'user' size=16 %} Profile
             </a>
-            <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
+            <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
               {% icon 'globe' size=16 %} View site
             </a>
             <form method="post" action="{% url 'accounts:logout' %}">
               {% csrf_token %}
-              <button type="submit" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
+              <button type="submit" class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-ink">
                 {% icon 'logout' size=16 %} Sign out
               </button>
             </form>
@@ -86,12 +86,10 @@
       </div>
 
       {% if company.primary_whatsapp %}
-        <div class="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <div class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-4 shadow-rest">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Need help?</p>
           <p class="mt-1 text-sm leading-relaxed text-emerald-900">Chat with our team on WhatsApp for quick support.</p>
-          <a href="{{ company.primary_whatsapp.whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:underline">
-            {% icon 'whatsapp' size=15 %} Open WhatsApp
-          </a>
+          <div class="mt-3">{% include "partials/whatsapp_cta.html" with label="Open WhatsApp" %}</div>
         </div>
       {% endif %}
     </aside>

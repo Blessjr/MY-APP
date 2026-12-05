@@ -57,7 +57,7 @@
         <p class="mt-2 text-sm text-slate-500">Sign in with your own account to open the dashboard for your role. To keep users signed in at the same time on one computer, use a separate Chrome profile for each person.</p>
 
         {% if form.non_field_errors %}
-          <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error" role="alert">
             {% for error in form.non_field_errors %}{{ error }}{% endfor %}
           </div>
         {% endif %}
@@ -69,7 +69,7 @@
           <div>
             <label for="{{ form.username.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-ink">Username</label>
             {{ form.username }}
-            {% for error in form.username.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in form.username.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
 
           <div>
@@ -84,7 +84,7 @@
                 <span data-icon-hide class="hidden">{% icon 'eye-off' size=18 %}</span>
               </button>
             </div>
-            {% for error in form.password.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            {% for error in form.password.errors %}<p class="mt-1 text-xs text-error">{{ error }}</p>{% endfor %}
           </div>
 
           <button type="submit" class="btn btn-primary w-full">
