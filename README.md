@@ -99,6 +99,18 @@ them before sharing a public deployment.
 The owner may also take agent work; an agent can never act as an owner. Clients
 are always created with the `client` role and only see their own bookings.
 
+All roles sign in through the same website login at `/accounts/login/`; owners
+can also use Django admin at `/admin/`. Each browser profile has its own
+session, so users on different devices or separate Chrome profiles can stay
+signed in at the same time. Separate windows and tabs in one Chrome profile
+share the same login; signing in as another person there replaces the active
+account for that profile.
+
+To share one computer, create a Chrome profile for each user: select the
+profile icon in Chrome, choose **Add Chrome profile**, then open the website
+from that profile's window. Do not use separate windows or Incognito windows
+as separate accounts; they share their profile's session.
+
 Web entry points:
 
 | Page | URL |
