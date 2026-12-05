@@ -172,6 +172,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "auth": "30/min",
         "booking": "60/min",
+        "contact": "5/hour",
     },
 }
 
@@ -187,7 +188,10 @@ SIMPLE_JWT = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "NOVENTIQ Technologies API",
-    "DESCRIPTION": "Authentication, services, agents, bookings and staff reporting.",
+    "DESCRIPTION": (
+        "Shared website and Flutter API for public content, accounts, bookings, "
+        "staff schedules, contact enquiries and owner reporting."
+    ),
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,

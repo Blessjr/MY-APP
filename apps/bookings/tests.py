@@ -215,6 +215,19 @@ class WebBookingTests(BookingTestBase):
         booking.refresh_from_db()
         self.assertEqual(booking.status, Booking.Status.PENDING)
 
+    def test_agent_cannot_skip_booking_status_transition(self):
+        booking = self.make_booking()
+        self.client.force_login(self.agent)
+
+        response = self.client.post(
+            reverse("bookings:set_status", args=[booking.reference]),
+            {"status": Booking.Status.COMPLETED},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        booking.refresh_from_db()
+        self.assertEqual(booking.status, Booking.Status.PENDING)
+
 
 class APITests(BookingTestBase):
     def setUp(self):
@@ -295,6 +308,32 @@ class APITests(BookingTestBase):
         self.api.force_authenticate(self.agent)
         response = self.api.post("/api/bookings/", {})
         self.assertEqual(response.status_code, 403)
+
+    def test_agent_cannot_skip_booking_status_transition(self):
+        booking = self.make_booking()
+        self.api.force_authenticate(self.agent)
+
+        response = self.api.post(
+            f"/api/bookings/{booking.reference}/status/",
+            {"status": Booking.Status.COMPLETED},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        booking.refresh_from_db()
+        self.assertEqual(booking.status, Booking.Status.PENDING)
+
+    def test_completed_booking_cannot_be_reopened(self):
+        booking = self.make_booking(status=Booking.Status.COMPLETED)
+        self.api.force_authenticate(self.agent)
+
+        response = self.api.post(
+            f"/api/bookings/{booking.reference}/status/",
+            {"status": Booking.Status.CONFIRMED},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        booking.refresh_from_db()
+        self.assertEqual(booking.status, Booking.Status.COMPLETED)
 
     def test_client_only_sees_own_bookings(self):
         self.make_booking()

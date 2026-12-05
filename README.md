@@ -54,14 +54,14 @@ API documentation is at <http://127.0.0.1:8000/api/docs/>.
 
 ### Local superuser (development only)
 
-The local database was set up with superuser **`admin`** and temporary password
-**`Noventiq@2026`**. Change it before sharing or deploying the project:
+The local database includes a seeded superuser named **`admin`**. Set a private
+development password before using or sharing the local database:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py changepassword admin
 ```
 
-Never commit a real `.env` or reuse this password in production.
+Never commit a real `.env` or reuse a development password in production.
 
 ### Demo accounts (development only)
 
@@ -69,13 +69,15 @@ Never commit a real `.env` or reuse this password in production.
 Claire with Jason for the next available service slot. It is idempotent, so it
 is safe to run again after resetting the database.
 
-| Role | Username | Password |
-|---|---|---|
-| Agent | `Jason` | `Jason123` |
-| Client | `Claire` | `claire123` |
+| Role | Username |
+|---|---|
+| Agent | `Jason` |
+| Client | `Claire` |
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\seed_test_users.py
+.\.venv\Scripts\python.exe manage.py changepassword Jason
+.\.venv\Scripts\python.exe manage.py changepassword Claire
 ```
 
 Both accounts can sign in on the website or the Flutter app. Change or remove
@@ -88,7 +90,7 @@ them before sharing a public deployment.
 | Public website | ✓ | ✓ | ✓ |
 | Self-register | — | — | ✓ |
 | Book a service | — | — | ✓ |
-| See own bookings | ✓ (assigned) | ✓ (assigned) | ✓ (own) |
+| See bookings | ✓ (all) | ✓ (assigned) | ✓ (own) |
 | Confirm / complete / cancel bookings | ✓ | ✓ | cancel own |
 | Manage own weekly hours and time off | ✓ | ✓ | — |
 | See own activity log / add notes | ✓ | ✓ | — |
@@ -115,15 +117,32 @@ Web entry points:
 
 | Page | URL |
 |---|---|
-| Client dashboard | `/dashboard/` |
-| Agent dashboard | `/dashboard/agent/` |
-| Agent schedule | `/dashboard/agent/schedule/` |
-| Owner overview | `/dashboard/owner/` |
-| Owner agents | `/dashboard/owner/agents/` |
-| Owner reports + CSV | `/dashboard/owner/reports/` |
+| Client dashboard | `/accounts/dashboard/client/` |
+| Agent dashboard | `/accounts/dashboard/agent/` |
+| Agent schedule | `/accounts/dashboard/agent/schedule/` |
+| Owner overview | `/accounts/dashboard/owner/` |
+| Owner agents | `/accounts/dashboard/owner/agents/` |
+| Owner reports + CSV | `/accounts/dashboard/owner/reports/` |
 
 Owners create agents from **Dashboard → Agents → New agent**. Agents sign in
 with the username/password set there; they cannot promote themselves.
+
+## API overview
+
+The authenticated Flutter app uses the same Django accounts and database.
+Public endpoints provide site settings, services, agents and availability;
+clients can register, book and submit contact enquiries; staff can manage
+bookings and schedules; owners can manage agents and view reports.
+
+- Authentication: `/api/auth/register/`, `/api/auth/token/`,
+  `/api/auth/token/refresh/`
+- Public content and enquiries: `/api/site/`, `/api/services/`,
+  `/api/agents/`, `/api/enquiries/`
+- Account and booking: `/api/me/`, `/api/bookings/`
+- Staff and owner: `/api/agent/schedule/`, `/api/agent/time-off/`,
+  `/api/agent/activities/`, `/api/owner/agents/`, `/api/owner/reports/`
+
+See `/api/docs/` for the complete request and response schemas.
 
 ## Editing content
 

@@ -8,6 +8,8 @@ DEBUG = False
 # Fail loudly rather than booting with the insecure default key.
 if SECRET_KEY.startswith("django-insecure"):  # noqa: F405
     raise RuntimeError("Set DJANGO_SECRET_KEY in the environment for production.")
+if len(SECRET_KEY.encode("utf-8")) < 32:  # noqa: F405
+    raise RuntimeError("DJANGO_SECRET_KEY must be at least 32 bytes for production.")
 
 ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS", "localhost").split(",")  # noqa: F405
 

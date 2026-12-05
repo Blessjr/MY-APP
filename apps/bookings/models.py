@@ -106,3 +106,10 @@ class Booking(models.Model):
     def can_be_managed_by(self, user) -> bool:
         """Owner manages everything; an agent only their own assignments."""
         return user.is_owner or self.agent_id == user.id
+
+    def can_transition_to(self, new_status: str) -> bool:
+        transitions = {
+            self.Status.PENDING: {self.Status.CONFIRMED, self.Status.CANCELLED},
+            self.Status.CONFIRMED: {self.Status.COMPLETED, self.Status.CANCELLED},
+        }
+        return new_status in transitions.get(self.status, set())

@@ -183,6 +183,9 @@ def booking_set_status(request, reference):
     if new_status not in Booking.Status.values:
         messages.error(request, "Unknown status.")
         return redirect("bookings:agent_list")
+    if not booking.can_transition_to(new_status):
+        messages.error(request, "This booking can no longer be changed to that status.")
+        return redirect("bookings:agent_list")
 
     old = booking.get_status_display()
     booking.status = new_status
