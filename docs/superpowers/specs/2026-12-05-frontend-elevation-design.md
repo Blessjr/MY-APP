@@ -1,6 +1,11 @@
 # Frontend Elevation — Premium Repositioning Design
 
-**Date:** 2026-12-05 · **Status:** Awaiting approval · **Scope:** Web frontend (Django templates + Tailwind)
+**Date:** 2026-12-05 · **Status:** Awaiting approval (builder check complete — see §9; DESIGN.md reconciled — see §10) · **Scope:** Web frontend (Django templates + Tailwind)
+
+**Global style authority:** `DESIGN.md` (project root) — "MY-APP Design
+System," Liquid Glass style. This doc defines project scope and process;
+DESIGN.md governs visual language. Where they overlap, DESIGN.md wins on
+style, this doc wins on scope/process.
 
 ## 1. Intent & why
 
@@ -15,7 +20,10 @@ backend behavior.
 The chosen direction is **premium repositioning**: keep the flyer-derived
 brand tokens (navy/gold, admin-editable) but shift the *feel* toward a premium
 B2B/tech-services aesthetic — deeper neutrals, stronger typographic hierarchy,
-subtle glass/gradient accents, refined motion.
+refined motion — expressed through the **Liquid Glass** material language
+defined in `DESIGN.md`: floating translucent chrome, frosted depth, pill
+controls, rim highlights, over atmospheric anchors (the flyer photo, the dark
+navy band, gradient depth fields), while dense content surfaces stay solid.
 
 ## 2. Goals
 
@@ -44,6 +52,10 @@ subtle glass/gradient accents, refined motion.
   enhancement, not this project.
 - **No Flutter/mobile restyle** — no Flutter SDK exists on this machine; that
   is a separate future pass.
+- **No new imagery** — all factual/brand imagery stays (flyer, OG image).
+  The hero is designed *around* the existing flyer photo (better framing,
+  depth, background composition). No generated or replacement photographic
+  assets in this pass.
 - **No new runtime JS framework or animation library.** The site is
   server-rendered with 110 lines of vanilla JS; CSS transitions + the existing
   IntersectionObserver reveal pattern carry all motion. GSAP/Framer-style
@@ -57,6 +69,11 @@ subtle glass/gradient accents, refined motion.
 
 ## 4. Constraints
 
+- **`DESIGN.md` is the source of truth for visual language** (style, tokens,
+  component rules, accessibility). Its Existing Project Refactor Mode and
+  Preservation Rules apply: patch section-by-section, preserve all content,
+  routes, media, CTAs, forms and section order; restyle inconsistent
+  sections rather than removing them; stop and ask before any removal.
 - **Token architecture is fixed:** `SiteSettings` → `base.html` inline
   `:root` vars (`--brand`, `--accent`, `--accent-strong` via `color-mix`,
   `--surface`, `--ink`) → Tailwind v4 `@theme inline` in
@@ -105,36 +122,48 @@ subtle glass/gradient accents, refined motion.
 - Deepen the neutral ramp: replace ad-hoc `slate-*` literals with a documented
   neutral scale (borders, muted text, subtle surfaces) so hierarchy is
   consistent site-wide.
-- Contrast: any token used for text must meet WCAG AA against its actual
-  background; `--accent-strong` (color-mix 62% gold) remains the on-light
-  gold text color.
+- **Contrast policy (runtime-color reality):** the five brand vars are
+  admin-editable at runtime, so AA cannot be build-enforced against unknown
+  values. Policy: (1) all contrast QA is verified against the **seeded
+  default palette**; (2) the design system documents **usage rules** — gold
+  small text on light always uses `--accent-strong`, white-on-brand text is
+  restricted to medium/large sizes where the default navy passes, semantic
+  tokens are static and always AA by construction; (3) **no runtime
+  luminance-adjustment layer** (would violate the no-rebuild anti-goal).
+  Admins who change brand colors accept responsibility for their choices;
+  the usage rules are documented where the admin edits colors.
 
 ### 6.2 Typography
 - Add **one display face** for headings, paired with the existing system sans
-  for body/UI (keeps body perf and familiarity). Load via `<link>` with
-  `preconnect` in `base.html` (no npm dependency; font-display swap; fallback
-  stack intact so text never blocks).
+  for body/UI (keeps body perf and familiarity). **Self-hosted**: 1–2 woff2
+  files committed under `static/fonts/`, `@font-face` with
+  `font-display: swap`, fallback stack intact so text never blocks. No
+  third-party origin, no npm dependency, no build step — first-party only.
   - Direction: a geometric/humanist display with a premium B2B feel (e.g.
     Sora / Space Grotesk class), weights 500–700. Final face chosen during
     implementation from what reads well with the brand and validate contrast;
-    it is swappable in one place (`--font-display`).
+    it is swappable in one place (`--font-display`), which becomes
+    `DESIGN.md`'s `displayFamily` slot (currently a placeholder — the project
+    has no display font today).
 - Establish a type scale as tokens (display, h1–h4, body-lg, body, sm, xs
   label) with defined line-heights and tracking; headings get tighter
   tracking, labels keep current uppercase-wider treatment.
 - Responsive steps: hero/display sizes step down cleanly at `sm`/`md` (no
   viewport-scaled font hacks).
 
-### 6.3 Spacing, shape, depth
-- Standardize on a spacing scale (Tailwind's 4px base, but only documented
-  steps used in layouts: section padding `py-20`/`py-24`, card padding
-  `p-6`/`p-8`, stack gaps `gap-6`).
-- Radii: three tiers only — `lg` (controls), `2xl` (cards), `3xl`
-  (feature panels); remove stray arbitrary values.
-- Shadows: a three-level elevation set (resting, hover, floating) as
-  utilities; replace mixed `shadow-sm…shadow-2xl` usage.
-- Depth effects: keep the existing subtle blur-blob/gradients as an accent
-  *language* (used sparingly on hero and one or two feature bands), plus
-  limited backdrop-blur on floating elements. No full-page glassmorphism.
+### 6.3 Spacing, shape, depth (per DESIGN.md tokens)
+- Spacing scale: **4/8/12/16/24/32/48px** (DESIGN.md) — maps to Tailwind
+  `1/2/3/4/6/8/12`; no one-off values outside the scale.
+- Radii — resolving DESIGN.md's internal tension (tokens 4/8/12 vs Liquid
+  Glass pills/18–32px): **sm 4px** compact controls, **md 8px** standard
+  inputs/cards, **lg 12px** feature surfaces; **full pills** for controls,
+  chips and glass capsules; **18–24px reserved for hero/glass modules only**.
+  Existing `rounded-2xl`/`rounded-3xl` cards tighten to 12px in the sweep.
+- Shadows: three-level elevation set (resting, hover, floating); replace
+  mixed `shadow-sm…shadow-2xl` usage. Glass surfaces additionally get the
+  DESIGN.md material recipe (tint + rim border + inner highlight + shadow).
+- Depth: the existing blur-blobs/gradients become the atmospheric base layer
+  the Liquid Glass system requires — extended deliberately, not everywhere.
 
 ### 6.4 Components (shared partials + base styles)
 Create reusable template partials / base-style rules for patterns duplicated
@@ -162,12 +191,15 @@ today:
   to the same system during the page sweep.
 
 ### 6.5 Motion
-- **Language:** 150–200ms for state changes (hover/focus), 300–400ms for
-  entrances, ease-out for entrances / ease-in-out for in-place; one shared
-  duration/easing token set.
+- **Language (DESIGN.md caps):** `fast 120ms` state changes, `normal 180ms`
+  transitions, `slow 260ms` entrances — nothing exceeds 260ms; ease-out for
+  entrances / ease-in-out for in-place; one shared duration/easing token set.
 - **Micro-interactions:** button hover lift/press, card hover elevation,
   input focus ring transition, icon nudge on link-arrow, nav underline/active
-  feedback, `data-confirm` dialogs get a subtle enter animation.
+  feedback. **`data-confirm` keeps native `window.confirm()`** — it cannot
+  animate, and a custom modal would add focus-trap/screen-reader risk for
+  marginal gain; a custom accessible confirm dialog is a possible later
+  enhancement, not this pass.
 - **Entrances:** extend the existing `data-reveal` pattern with optional
   stagger (`transition-delay` via `--reveal-delay`) for grids/lists; sections
   reveal once, no re-trigger jitter.
@@ -180,8 +212,8 @@ today:
 ### 6.6 Responsive
 - Mobile-first sweep: nav (existing toggle kept, refined), hero (single
   column, image scales), stat rows, card grids (1 → 2 → 4), dashboard
-  sidebar → topbar behavior, tables → stacked cards on small screens,
-  booking slot grid.
+  sidebar → **refined stacked nav card (CSS-only; no hamburger/toggle JS on
+  dashboards)**, tables → stacked cards on small screens, booking slot grid.
 - Touch targets ≥44px; no horizontal overflow at 320px; check long
   DB-provided strings (service titles, contact values) truncate gracefully.
 
@@ -198,6 +230,30 @@ today:
 - `agent_bookings` status buttons get per-row `aria-label`s.
 - Currency/brand hardcodes in Flutter — out of scope (no SDK).
 
+### 6.8 Liquid Glass application map (per DESIGN.md)
+
+**Material recipe** (every glass surface): backdrop-blur + translucent tint
++ rim border (white/ink at low alpha) + inner highlight + soft shadow, with
+a solid-tint fallback where `backdrop-filter` is unavailable.
+
+**Where glass goes (chrome-first, per DESIGN.md "convert only surfaces that
+naturally benefit"):**
+- Public nav (floating capsule chrome), hero CTA capsule (brightest glass
+  object in view), hero photo frame treatment, contact/WhatsApp pills,
+  location badge, stat chips, the pillar cards on the dark navy band,
+  dashboard nav card accent + selected states, status badges, toast messages.
+- Atmospheric bases: hero (surface gradient + blobs + flyer photo), the dark
+  `bg-brand` "Why us" band, section depth fields.
+
+**Where glass never goes (DESIGN.md rules):** forms, tables, long reading
+areas, dense dashboard data — solid or lightly tinted surfaces only;
+dialogs/menus get stronger tint than decorative widgets.
+
+**Discipline:** one dominant glass moment per view; no glass-inside-glass;
+mobile simplifies to fewer stacked surfaces that never cover headings, CTAs
+or touch targets; specular highlights only on hover/selected/hero surfaces;
+every change re-verified for contrast and reduced-motion.
+
 ## 7. Visual QA plan (Phase 6)
 
 - Create `.venv`, install pinned `requirements.txt`, `migrate`, `seed_content`
@@ -210,10 +266,59 @@ today:
   `manage.py test`) run as regression gates after the sweep.
 - Known limitation to report honestly: visual QA requires the local env; if
   setup fails, fall back to code-level review and say so explicitly.
+- After each section sweep, run **DESIGN.md's Style Checklist** (first
+  viewport has real content, every glass surface has a readable boundary,
+  text legible on final material desktop + mobile, focus/error states
+  stronger than decorative highlights, fallbacks present).
+
+### 7.1 Blocking review checkpoint
+
+After the token + shared-component layer is done (before the 25+ template
+sweep), present screenshots of 2–3 representative pages (home, one dashboard,
+one auth/list page) for **human sign-off on the direction**. The sweep does
+not start until approval. This is also the moment to react to the fidelity
+bar by eye and to share a reference URL, if any. Final review happens at the
+end of the full sweep (Phase 8).
 
 ## 8. What's left to the builder
 
 The implementation plan (phased, prioritized) is written after this doc is
-approved: token layer → shared components/partials → page sweep (public →
-auth → dashboards) → motion pass → responsive/a11y pass → visual QA loop →
-regression run. Exact file-by-file steps belong to that plan.
+approved: token layer → shared components/partials → **blocking screenshot
+checkpoint (§7.1)** → page sweep (public → auth → dashboards) → motion pass →
+responsive/a11y pass → visual QA loop → regression run. Exact file-by-file
+steps belong to that plan.
+
+## 9. Builder-check resolutions (2026-12-05)
+
+Seven reviewer questions; six settled by the design owner's calls, one by the
+user:
+
+1. **AA vs runtime colors** → usage-rule policy (§6.1). *Design call.*
+2. **`data-confirm` animation** → dropped; native confirm kept (§6.5). *Design call.*
+3. **Dashboard mobile nav** → CSS-only stacked-card refinement (§6.6). *Design call.*
+4. **Font delivery** → self-hosted woff2 (§6.2). *Design call.*
+5. **Imagery scope** → **user answered: keep flyer, refine treatment**; no new
+   imagery (§3 non-goal).
+6. **Mid-build checkpoint** → scheduled as blocking step (§7.1). *Design call.*
+7. **Fidelity bar** → judged by eye at the §7.1 checkpoint against real
+   screenshots. *Design call.*
+
+## 10. DESIGN.md reconciliation (2026-12-05)
+
+User supplied `DESIGN.md` (project root) as the global design look. Verdict:
+compatible — its Existing Project Refactor Mode, preservation rules,
+contrast gate, and token discipline match this doc's constraints. Adopted
+with five resolutions:
+
+1. **Light-surface glass** → glass concentrates on atmospheric anchors (flyer
+   photo, navy band, chrome/pills); dense light surfaces stay solid; strong
+   rim/tint/shadow on light glass. (§6.8)
+2. **Radius tension inside DESIGN.md** (tokens 4/8/12 vs liquid 18–32/pills)
+   → tokens for standard surfaces, pills for controls, 18–24px hero-only;
+   existing 16–24px cards tighten to 12px. (§6.3)
+3. **`displayFamily` placeholder** → project has no display font; the
+   self-hosted display font fills that slot. *Flagged for user override.*
+4. **Motion ceiling** → adopted DESIGN.md's 120/180/260ms (replaces the
+   earlier 150–400ms range). (§6.5)
+5. **Cost/perf** → chrome-first application, solid blur fallbacks, one glass
+   moment per view, checkpoint before the sweep. (§6.8, §7.1)
