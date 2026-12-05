@@ -8,7 +8,7 @@
 <section class="border-b border-slate-200 bg-surface">
   <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
     <span class="text-xs font-bold uppercase tracking-[0.18em] text-accent-strong">About us</span>
-    <h1 class="mt-3 max-w-4xl text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+    <h1 class="mt-3 max-w-4xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
       {{ company.business_name }} — {{ company.motto|default:"Your vision, our expertise." }}
     </h1>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
@@ -19,7 +19,7 @@
 
 <section class="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
   <div data-reveal>
-    <h2 class="text-2xl font-bold tracking-tight text-ink">How we work</h2>
+    {% include "partials/section_header.html" with heading="How we work" %}
     <div class="mt-5 space-y-4 leading-relaxed text-slate-600">
       <p>
         Every project starts with listening. We map the problem, agree on what success looks like,
@@ -33,11 +33,9 @@
     </div>
 
     {% if company.pillar_list %}
-      <div class="mt-10 grid gap-3 sm:grid-cols-3">
+      <div class="mt-10 flex flex-wrap gap-3">
         {% for word in company.pillar_list %}
-          <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-center">
-            <span class="text-sm font-bold text-brand">{{ word }}</span>
-          </div>
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-brand shadow-rest">{{ word }}</span>
         {% endfor %}
       </div>
     {% endif %}
@@ -45,18 +43,18 @@
 
   <div class="grid gap-4 sm:grid-cols-2" data-reveal>
     {% for h in highlights %}
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="inline-grid h-10 w-10 place-items-center rounded-lg bg-brand/5 text-brand">
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-rest transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-1 hover:shadow-hover">
+        <span class="inline-grid h-10 w-10 place-items-center rounded-md bg-brand/5 text-brand">
           {% icon h.icon|default:'check' size=18 %}
         </span>
-        <h3 class="mt-4 text-sm font-bold text-ink">{{ h.title }}</h3>
+        <h3 class="mt-4 font-display text-sm font-semibold text-ink">{{ h.title }}</h3>
         {% if h.description %}
           <p class="mt-1.5 text-sm leading-relaxed text-slate-500">{{ h.description }}</p>
         {% endif %}
       </div>
     {% empty %}
-      <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
-        Add highlights in admin to populate this section.
+      <div class="col-span-full">
+        {% include "partials/empty_state.html" with message="Add highlights in admin to populate this section." %}
       </div>
     {% endfor %}
   </div>
@@ -65,20 +63,20 @@
 {% if locations %}
 <section class="border-y border-slate-200 bg-surface">
   <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <h2 class="text-2xl font-bold tracking-tight text-ink">Where to find us</h2>
+    {% include "partials/section_header.html" with heading="Where to find us" %}
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {% for location in locations %}
-        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-rest transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-1 hover:shadow-hover">
           <div class="flex items-start gap-3">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand/5 text-brand">{% icon 'pin' size=16 %}</span>
-            <div>
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-brand/5 text-brand">{% icon 'pin' size=16 %}</span>
+            <div class="min-w-0">
               {% if location.label %}
-                <p class="text-sm font-bold text-ink">{{ location.label }}</p>
+                <p class="font-display text-sm font-semibold text-ink">{{ location.label }}</p>
               {% endif %}
               <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ location.single_line }}</p>
               {% if location.maps_url %}
-                <a href="{{ location.maps_url }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
-                  View on map {% icon 'arrow-right' size=12 %}
+                <a href="{{ location.maps_url }}" target="_blank" rel="noopener noreferrer" class="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
+                  View on map <span class="transition duration-[120ms] group-hover:translate-x-0.5">{% icon 'arrow-right' size=12 %}</span>
                 </a>
               {% endif %}
             </div>
@@ -91,13 +89,13 @@
 {% endif %}
 
 <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-  <div class="rounded-3xl bg-brand p-8 text-white sm:p-12">
+  <div class="rounded-lg bg-brand p-8 text-white shadow-float sm:p-12" data-reveal>
     <div class="flex flex-wrap items-center justify-between gap-6">
       <div>
-        <h2 class="text-2xl font-bold sm:text-3xl">Ready to start?</h2>
+        <h2 class="font-display text-2xl font-bold tracking-tight sm:text-3xl">Ready to start?</h2>
         <p class="mt-2 text-slate-300">Tell us about your project and we'll take it from there.</p>
       </div>
-      <a href="{% url 'enquiries:contact' %}" class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand transition hover:bg-slate-100">
+      <a href="{% url 'enquiries:contact' %}" class="btn btn-secondary btn-lg">
         Contact us {% icon 'arrow-right' size=16 %}
       </a>
     </div>

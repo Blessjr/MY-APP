@@ -1,0 +1,5 @@
+{% load icons %}{% firstof contact company.primary_whatsapp company.primary_phone as whatsapp_target %}{% if whatsapp_target.whatsapp_href %}
+  <a href="{{ whatsapp_target.whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm bg-emerald-600 text-white shadow-rest hover:bg-emerald-700 hover:shadow-hover">
+    {% icon 'whatsapp' size=16 %} {{ label|default:"Chat on WhatsApp" }}
+  </a>
+{% endif %}
