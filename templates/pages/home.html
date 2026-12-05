@@ -11,7 +11,7 @@
   <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl" aria-hidden="true"></div>
 
   <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-24">
-    <div data-reveal>
+    <div data-reveal style="--reveal-delay: 80ms">
       {% if company.tagline %}
         <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600 shadow-sm">
           {% icon 'sparkles' size=14 class='text-accent-strong' %}
@@ -19,7 +19,7 @@
         </span>
       {% endif %}
 
-      <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+      <h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
         Technology built around <span class="text-accent-strong">your vision</span>.
       </h1>
 
@@ -28,10 +28,10 @@
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="{% url 'enquiries:contact' %}" class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand/90">
+        <a href="{% url 'enquiries:contact' %}" class="glass btn btn-primary btn-lg">
           Start a project {% icon 'arrow-right' size=16 %}
         </a>
-        <a href="{% url 'services:list' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-slate-400 hover:bg-slate-50">
+        <a href="{% url 'services:list' %}" class="btn btn-secondary btn-lg">
           Explore services
         </a>
       </div>
@@ -52,10 +52,10 @@
       </dl>
     </div>
 
-    <div class="relative mx-auto w-full max-w-sm lg:max-w-none" data-reveal>
+    <div class="relative mx-auto w-full max-w-sm lg:max-w-none" data-reveal style="--reveal-delay: 160ms">
       <div class="absolute inset-0 -rotate-3 rounded-[1.75rem] bg-gradient-to-br from-accent/20 to-brand/10"></div>
-      <figure class="relative rotate-1 overflow-hidden rounded-[1.5rem] border border-white/60 bg-white p-2 shadow-2xl shadow-brand/20 transition duration-500 hover:rotate-0">
-        <img src="{% static 'img/flyer.jpeg' %}" alt="{{ company.business_name }} services flyer" class="w-full rounded-[1.1rem]" width="853" height="1280" loading="eager" fetchpriority="high" decoding="async">
+      <figure class="glass relative rotate-1 overflow-hidden rounded-[24px] border border-white/60 bg-white p-2 shadow-float transition-[transform,box-shadow] duration-[180ms] hover:rotate-0 hover:shadow-hover">
+        <img src="{% static 'img/flyer.jpeg' %}" alt="{{ company.business_name }} services flyer" class="w-full rounded-[18px]" width="853" height="1280" loading="eager" fetchpriority="high" decoding="async">
       </figure>
       {% if company.primary_location %}
         <span class="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white shadow-lg">

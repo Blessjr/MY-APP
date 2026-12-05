@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Sora";
+  src: url("/static/fonts/sora-latin-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/static/fonts/sora-latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Files Tailwind should scan for class names. Paths are relative to this file. */
 @source "../../templates/**/*.html";
 @source "../../apps/**/*.py";
@@ -16,8 +32,23 @@
   --color-accent-strong: var(--accent-strong);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-error: var(--error);
+  --color-error-subtle: var(--error-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-rest: 0 1px 2px rgb(15 20 32 / 0.06), 0 1px 3px rgb(15 20 32 / 0.08);
+  --shadow-hover: 0 8px 24px rgb(15 20 32 / 0.10);
+  --shadow-float: 0 16px 48px rgb(15 20 32 / 0.14);
 }
 
 /* Fallbacks used if the DB has no settings yet. */
@@ -29,6 +60,19 @@
     --accent-strong: #8a6420;
     --surface: #f7f4ee;
     --ink: #0f1420;
+    --success: #047857;
+    --success-subtle: #ecfdf5;
+    --warning: #b45309;
+    --warning-subtle: #fffbeb;
+    --error: #b91c1c;
+    --error-subtle: #fef2f2;
+    --info: #0369a1;
+    --info-subtle: #f0f9ff;
+    --motion-fast: 120ms;
+    --motion-normal: 180ms;
+    --motion-slow: 260ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   body {
@@ -56,7 +100,7 @@
   form input[type="week"],
   form textarea,
   form select {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-ink shadow-sm transition placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+    @apply w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-ink shadow-rest transition placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
   }
 
   form input[type="checkbox"],
@@ -78,18 +122,160 @@
     outline: 2px solid var(--accent-strong);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 35%, white);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-sm font-semibold leading-none transition;
+    border-radius: 9999px;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-50;
+    transform: none;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white shadow-rest;
+  }
+
+  .btn-primary:hover {
+    @apply bg-brand/90 shadow-hover;
+  }
+
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-ink shadow-rest;
+  }
+
+  .btn-secondary:hover {
+    @apply border-slate-400 bg-slate-50 shadow-hover;
+  }
+
+  .btn-ghost {
+    @apply text-brand;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-brand/5;
+  }
+
+  .btn-danger {
+    @apply bg-error text-white shadow-rest;
+  }
+
+  .btn-danger:hover {
+    @apply bg-error/90 shadow-hover;
+  }
+
+  .btn-sm {
+    @apply min-h-10 px-3 py-1.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply min-h-12 px-6 py-3.5;
+  }
+
+  .btn.is-loading {
+    @apply cursor-wait opacity-80;
+  }
+
+  .btn.is-loading::after {
+    content: "";
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: btn-spin 800ms linear infinite;
+  }
+
+  .glass {
+    background: color-mix(in srgb, white 72%, transparent);
+    border: 1px solid color-mix(in srgb, white 65%, transparent);
+    box-shadow: var(--shadow-float), inset 0 1px 0 rgb(255 255 255 / 0.65);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .glass-dark {
+    background: color-mix(in srgb, var(--brand) 55%, transparent);
+    border: 1px solid rgb(255 255 255 / 18%);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface),
+      color-mix(in srgb, var(--ink) 6%, var(--surface)),
+      var(--surface)
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s linear infinite;
+  }
+
+  .toast {
+    @apply rounded-lg border px-4 py-3 text-sm shadow-rest;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgb(255 255 255 / 0.92);
+  }
+
+  .glass-dark {
+    background: color-mix(in srgb, var(--brand) 92%, black);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Scroll reveal: only hide when JS has confirmed it can animate. */
 html.reveal-ready [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
 }
 
 html.reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -97,5 +283,10 @@ html.reveal-ready [data-reveal].is-visible {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .skeleton,
+  .btn.is-loading::after {
+    animation: none;
   }
 }

@@ -1,6 +1,6 @@
 {% load static %}
-<header id="site-header" class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-lg transition-shadow">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+<header id="site-header" class="sticky top-0 z-40 px-3 py-3 transition-shadow sm:px-6">
+  <div class="glass mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-full px-4 sm:px-5">
     <a href="{% url 'core:home' %}" class="group flex items-center gap-2.5" aria-label="{{ company.business_name }} — home">
       {% if company.logo %}
         <img src="{{ company.logo.url }}" alt="{{ company.business_name }}" class="h-9 w-auto">
@@ -19,20 +19,20 @@
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
       {% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
-        <a href="{% url 'core:home' %}" {% if name == 'home' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2 text-sm font-medium {% if name == 'home' %}text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">Home</a>
-        <a href="{% url 'services:list' %}" {% if ns == 'services' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2 text-sm font-medium {% if ns == 'services' %}text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">Services</a>
-        <a href="{% url 'core:about' %}" {% if name == 'about' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2 text-sm font-medium {% if name == 'about' %}text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">About</a>
-        <a href="{% url 'enquiries:contact' %}" {% if name == 'contact' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2 text-sm font-medium {% if name == 'contact' %}text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">Contact</a>
+        <a href="{% url 'core:home' %}" {% if name == 'home' %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 text-sm font-medium transition-[color,background-color] duration-[120ms] {% if name == 'home' %}bg-brand/5 text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">Home</a>
+        <a href="{% url 'services:list' %}" {% if ns == 'services' %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 text-sm font-medium transition-[color,background-color] duration-[120ms] {% if ns == 'services' %}bg-brand/5 text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">Services</a>
+        <a href="{% url 'core:about' %}" {% if name == 'about' %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 text-sm font-medium transition-[color,background-color] duration-[120ms] {% if name == 'about' %}bg-brand/5 text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">About</a>
+        <a href="{% url 'enquiries:contact' %}" {% if name == 'contact' %}aria-current="page"{% endif %} class="rounded-full px-3 py-2 text-sm font-medium transition-[color,background-color] duration-[120ms] {% if name == 'contact' %}bg-brand/5 text-brand{% else %}text-slate-600 hover:text-ink{% endif %}">Contact</a>
       {% endwith %}
     </nav>
 
     <div class="hidden items-center gap-3 md:flex">
       {% if request.user.is_authenticated %}
-        <a href="{% url 'accounts:dashboard' %}" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-slate-50">Dashboard</a>
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-secondary btn-sm">Dashboard</a>
       {% else %}
         <a href="{% url 'accounts:login' %}" class="text-sm font-semibold text-slate-600 transition hover:text-brand">Sign in</a>
       {% endif %}
-      <a href="{% url 'enquiries:contact' %}" class="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand/90 hover:shadow">
+      <a href="{% url 'enquiries:contact' %}" class="btn btn-primary btn-sm">
         Get a quote
       </a>
     </div>
@@ -43,7 +43,7 @@
     </button>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden">
+  <div id="mobile-menu" class="glass mx-3 hidden rounded-lg md:hidden">
     <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4" aria-label="Mobile">
       {% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
         <a href="{% url 'core:home' %}" {% if name == 'home' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2.5 text-sm font-medium {% if name == 'home' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Home</a>

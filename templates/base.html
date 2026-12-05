@@ -16,6 +16,8 @@
   {% else %}
     <link rel="icon" href="{% asset 'img/favicon.svg' %}" type="image/svg+xml">
   {% endif %}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{% static 'fonts/sora-latin-600-normal.woff2' %}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{% static 'fonts/sora-latin-700-normal.woff2' %}">
 
   {# Brand palette comes from SiteSettings, so admin changes re-theme the company. #}
   <style>
@@ -46,7 +48,7 @@
   {% if messages %}
     <div class="mx-auto mt-4 max-w-3xl space-y-2 px-4" role="status" aria-live="polite">
       {% for message in messages %}
-        <div class="rounded-xl border px-4 py-3 text-sm{% if 'error' in message.tags %} border-red-200 bg-red-50 text-red-800{% elif 'warning' in message.tags %} border-amber-200 bg-amber-50 text-amber-900{% elif 'success' in message.tags %} border-emerald-200 bg-emerald-50 text-emerald-800{% else %} border-slate-200 bg-slate-50 text-slate-700{% endif %}">
+        <div class="toast{% if 'error' in message.tags %} border-error/20 bg-error-subtle text-error{% elif 'warning' in message.tags %} border-warning/20 bg-warning-subtle text-warning{% elif 'success' in message.tags %} border-success/20 bg-success-subtle text-success{% else %} border-info/20 bg-info-subtle text-info{% endif %}">
           {{ message }}
         </div>
       {% endfor %}
