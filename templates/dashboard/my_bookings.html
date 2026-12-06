@@ -62,22 +62,22 @@
 
 <h2 class="mt-10 text-sm font-bold uppercase tracking-wider text-slate-400">History</h2>
 <div class="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-rest">
-  <table class="min-w-full divide-y divide-slate-100 text-sm">
+  <table class="table-stack min-w-full divide-y divide-slate-100 text-sm">
     <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
       <tr>
-        <th class="px-5 py-3">Service</th>
-        <th class="px-5 py-3">When</th>
-        <th class="px-5 py-3">Agent</th>
-        <th class="px-5 py-3">Status</th>
+        <th scope="col" class="px-5 py-3">Service</th>
+        <th scope="col" class="px-5 py-3">When</th>
+        <th scope="col" class="px-5 py-3">Agent</th>
+        <th scope="col" class="px-5 py-3">Status</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-slate-100">
       {% for booking in past %}
         <tr>
-          <td class="px-5 py-3 font-medium text-ink">{{ booking.service_name }}</td>
-          <td class="px-5 py-3 text-slate-600">{{ booking.scheduled_for|date:"j M Y, H:i" }}</td>
-          <td class="px-5 py-3 text-slate-600">{{ booking.agent.display_name|default:"—" }}</td>
-          <td class="px-5 py-3">{% include "dashboard/_status.html" %}</td>
+          <td class="px-5 py-3 font-medium text-ink" data-label="Service">{{ booking.service_name }}</td>
+          <td class="px-5 py-3 text-slate-600" data-label="When">{{ booking.scheduled_for|date:"j M Y, H:i" }}</td>
+          <td class="px-5 py-3 text-slate-600" data-label="Agent">{{ booking.agent.display_name|default:"—" }}</td>
+          <td class="px-5 py-3" data-label="Status">{% include "dashboard/_status.html" %}</td>
         </tr>
       {% empty %}
         <tr><td colspan="4" class="px-5 py-8 text-center text-slate-500">No past bookings yet.</td></tr>

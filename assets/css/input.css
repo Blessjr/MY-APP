@@ -240,6 +240,65 @@
   .toast {
     @apply rounded-lg border px-4 py-3 text-sm shadow-rest;
   }
+
+  /* Dashboard nav stays a comfortable 44px touch target at every size. */
+  .dash-nav :is(a, button) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Dashboard tables collapse to stacked cards on small screens. */
+@media (max-width: 639px) {
+  .table-stack thead {
+    display: none;
+  }
+
+  .table-stack,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-stack tr {
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--color-slate-200);
+    border-radius: 0.5rem;
+    background: white;
+  }
+
+  .table-stack td {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .table-stack td::before {
+    content: attr(data-label);
+    flex: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-slate-400);
+  }
+
+  .table-stack td[colspan]::before {
+    content: none;
+  }
+
+  .table-stack td[colspan] {
+    display: block;
+    text-align: center;
+  }
 }
 
 @supports not (backdrop-filter: blur(1px)) {

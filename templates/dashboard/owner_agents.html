@@ -16,21 +16,21 @@
 </div>
 
 <div class="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-rest">
-  <table class="min-w-full divide-y divide-slate-100 text-sm">
+  <table class="table-stack min-w-full divide-y divide-slate-100 text-sm">
     <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
       <tr>
-        <th class="px-5 py-3">Agent</th>
-        <th class="px-5 py-3">Services</th>
-        <th class="px-5 py-3 text-center">Open</th>
-        <th class="px-5 py-3 text-center">Total</th>
-        <th class="px-5 py-3">Status</th>
-        <th class="px-5 py-3 text-right">Actions</th>
+        <th scope="col" class="px-5 py-3">Agent</th>
+        <th scope="col" class="px-5 py-3">Services</th>
+        <th scope="col" class="px-5 py-3 text-center">Open</th>
+        <th scope="col" class="px-5 py-3 text-center">Total</th>
+        <th scope="col" class="px-5 py-3">Status</th>
+        <th scope="col" class="px-5 py-3 text-right">Actions</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-slate-100">
       {% for agent in agents %}
         <tr>
-          <td class="px-5 py-4">
+          <td class="px-5 py-4" data-label="Agent">
             <p class="font-display font-semibold text-ink">{{ agent.display_name }}{% if agent == request.user %} <span class="text-xs font-normal text-slate-400">(you)</span>{% endif %}</p>
             <p class="text-xs text-slate-400">{{ agent.email|default:agent.username }}</p>
             {% if agent.phone %}
@@ -41,7 +41,7 @@
               {% endif %}
             {% endif %}
           </td>
-          <td class="px-5 py-4">
+          <td class="px-5 py-4" data-label="Services">
             <div class="flex flex-wrap gap-1">
               {% for service in agent.services.all %}
                 <span class="rounded-full bg-surface px-2 py-0.5 text-[11px] font-medium text-slate-600">{{ service.title }}</span>
@@ -50,16 +50,16 @@
               {% endfor %}
             </div>
           </td>
-          <td class="px-5 py-4 text-center font-semibold text-warning">{{ agent.open_bookings }}</td>
-          <td class="px-5 py-4 text-center font-semibold text-ink">{{ agent.total_bookings }}</td>
-          <td class="px-5 py-4">
+          <td class="px-5 py-4 text-center font-semibold text-warning" data-label="Open">{{ agent.open_bookings }}</td>
+          <td class="px-5 py-4 text-center font-semibold text-ink" data-label="Total">{{ agent.total_bookings }}</td>
+          <td class="px-5 py-4" data-label="Status">
             {% if agent.is_active %}
               <span class="rounded-full bg-success-subtle px-2.5 py-1 text-[11px] font-semibold text-success">Active</span>
             {% else %}
               <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">Inactive</span>
             {% endif %}
           </td>
-          <td class="px-5 py-4">
+          <td class="px-5 py-4" data-label="Actions">
             <div class="flex flex-wrap justify-end gap-1.5">
               <a href="{% url 'accounts:owner_agent_edit' agent.pk %}" class="btn btn-secondary btn-sm">Edit</a>
               <a href="{% url 'accounts:owner_agent_schedule' agent.pk %}" class="btn btn-secondary btn-sm">Schedule</a>

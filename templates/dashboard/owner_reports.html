@@ -48,30 +48,30 @@
 </form>
 
 <div class="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-rest">
-  <table class="min-w-full divide-y divide-slate-100 text-sm">
+  <table class="table-stack min-w-full divide-y divide-slate-100 text-sm">
     <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
       <tr>
-        <th class="px-5 py-3">Agent</th>
-        <th class="px-5 py-3 text-center">Total</th>
-        <th class="px-5 py-3 text-center">Pending</th>
-        <th class="px-5 py-3 text-center">Confirmed</th>
-        <th class="px-5 py-3 text-center">Completed</th>
-        <th class="px-5 py-3 text-center">Cancelled</th>
-        <th class="px-5 py-3 text-right">Value</th>
+        <th scope="col" class="px-5 py-3">Agent</th>
+        <th scope="col" class="px-5 py-3 text-center">Total</th>
+        <th scope="col" class="px-5 py-3 text-center">Pending</th>
+        <th scope="col" class="px-5 py-3 text-center">Confirmed</th>
+        <th scope="col" class="px-5 py-3 text-center">Completed</th>
+        <th scope="col" class="px-5 py-3 text-center">Cancelled</th>
+        <th scope="col" class="px-5 py-3 text-right">Value</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-slate-100">
       {% for row in summary %}
         <tr>
-          <td class="px-5 py-3 font-medium text-ink">
+          <td class="px-5 py-3 font-medium text-ink" data-label="Agent">
             {{ row.agent__first_name }} {{ row.agent__last_name }}{% if not row.agent__first_name %}{{ row.agent__username }}{% endif %}
           </td>
-          <td class="px-5 py-3 text-center font-semibold text-ink">{{ row.total }}</td>
-          <td class="px-5 py-3 text-center text-warning">{{ row.pending }}</td>
-          <td class="px-5 py-3 text-center text-info">{{ row.confirmed }}</td>
-          <td class="px-5 py-3 text-center text-success">{{ row.completed }}</td>
-          <td class="px-5 py-3 text-center text-slate-500">{{ row.cancelled }}</td>
-          <td class="px-5 py-3 text-right font-medium text-ink">{{ row.value|default:0|floatformat:0 }} {{ company.currency }}</td>
+          <td class="px-5 py-3 text-center font-semibold text-ink" data-label="Total">{{ row.total }}</td>
+          <td class="px-5 py-3 text-center text-warning" data-label="Pending">{{ row.pending }}</td>
+          <td class="px-5 py-3 text-center text-info" data-label="Confirmed">{{ row.confirmed }}</td>
+          <td class="px-5 py-3 text-center text-success" data-label="Completed">{{ row.completed }}</td>
+          <td class="px-5 py-3 text-center text-slate-500" data-label="Cancelled">{{ row.cancelled }}</td>
+          <td class="px-5 py-3 text-right font-medium text-ink" data-label="Value">{{ row.value|default:0|floatformat:0 }} {{ company.currency }}</td>
         </tr>
       {% empty %}
         <tr><td colspan="7" class="px-5 py-12 text-center text-slate-500">No bookings in this period.</td></tr>
@@ -82,28 +82,28 @@
 
 <h2 class="mt-8 font-display text-sm font-semibold uppercase tracking-wider text-slate-400">Booking detail (latest 200)</h2>
 <div class="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-rest">
-  <table class="min-w-full divide-y divide-slate-100 text-sm">
+  <table class="table-stack min-w-full divide-y divide-slate-100 text-sm">
     <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
       <tr>
-        <th class="px-4 py-3">Ref</th>
-        <th class="px-4 py-3">Date</th>
-        <th class="px-4 py-3">Client</th>
-        <th class="px-4 py-3">Service</th>
-        <th class="px-4 py-3">Agent</th>
-        <th class="px-4 py-3">Status</th>
-        <th class="px-4 py-3 text-right">Price</th>
+        <th scope="col" class="px-4 py-3">Ref</th>
+        <th scope="col" class="px-4 py-3">Date</th>
+        <th scope="col" class="px-4 py-3">Client</th>
+        <th scope="col" class="px-4 py-3">Service</th>
+        <th scope="col" class="px-4 py-3">Agent</th>
+        <th scope="col" class="px-4 py-3">Status</th>
+        <th scope="col" class="px-4 py-3 text-right">Price</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-slate-100">
       {% for booking in bookings %}
         <tr>
-          <td class="px-4 py-3 font-mono text-xs text-slate-500">{{ booking.reference }}</td>
-          <td class="whitespace-nowrap px-4 py-3 text-slate-600">{{ booking.scheduled_for|date:"j M Y, H:i" }}</td>
-          <td class="px-4 py-3 text-ink">{{ booking.client.display_name }}</td>
-          <td class="px-4 py-3 text-slate-600">{{ booking.service_name }}</td>
-          <td class="px-4 py-3 text-slate-600">{{ booking.agent.display_name|default:"—" }}</td>
-          <td class="px-4 py-3">{% include "dashboard/_status.html" %}</td>
-          <td class="px-4 py-3 text-right text-slate-600">{% if booking.price %}{{ booking.price|floatformat:0 }}{% else %}—{% endif %}</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-500" data-label="Ref">{{ booking.reference }}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-slate-600" data-label="Date">{{ booking.scheduled_for|date:"j M Y, H:i" }}</td>
+          <td class="px-4 py-3 text-ink" data-label="Client">{{ booking.client.display_name }}</td>
+          <td class="px-4 py-3 text-slate-600" data-label="Service">{{ booking.service_name }}</td>
+          <td class="px-4 py-3 text-slate-600" data-label="Agent">{{ booking.agent.display_name|default:"—" }}</td>
+          <td class="px-4 py-3" data-label="Status">{% include "dashboard/_status.html" %}</td>
+          <td class="px-4 py-3 text-right text-slate-600" data-label="Price">{% if booking.price %}{{ booking.price|floatformat:0 }}{% else %}—{% endif %}</td>
         </tr>
       {% empty %}
         <tr><td colspan="7" class="px-4 py-10 text-center text-slate-500">Nothing to show.</td></tr>
