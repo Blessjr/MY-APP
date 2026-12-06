@@ -6,27 +6,6 @@ import '../core/theme.dart';
 import '../models/models.dart';
 import '../widgets/ui.dart';
 
-IconData serviceIcon(String name) {
-  switch (name) {
-    case 'pen':
-      return Icons.draw_outlined;
-    case 'image':
-      return Icons.image_outlined;
-    case 'palette':
-      return Icons.palette_outlined;
-    case 'code-app':
-      return Icons.devices_outlined;
-    case 'wrench':
-      return Icons.build_outlined;
-    case 'gear':
-      return Icons.settings_outlined;
-    case 'headset':
-      return Icons.support_agent_outlined;
-    default:
-      return Icons.design_services_outlined;
-  }
-}
-
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({super.key, required this.onBook});
 
@@ -57,8 +36,10 @@ class _ServicesScreenState extends State<ServicesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = SessionScope.of(context).user!;
+    final session = SessionScope.of(context);
+    final user = session.user!;
     final firstName = user.name.split(' ').first;
+    final currency = session.site?.currency ?? 'FCFA';
 
     return RefreshIndicator(
       onRefresh: _refresh,
@@ -102,6 +83,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                   for (final service in services) ...[
                     _ServiceCard(
                       service: service,
+                      currency: currency,
                       onBook: () => widget.onBook(service),
                     ),
                     const SizedBox(height: 12),
@@ -217,9 +199,14 @@ class _WelcomeCard extends StatelessWidget {
 }
 
 class _ServiceCard extends StatelessWidget {
-  const _ServiceCard({required this.service, required this.onBook});
+  const _ServiceCard({
+    required this.service,
+    required this.currency,
+    required this.onBook,
+  });
 
   final Service service;
+  final String currency;
   final VoidCallback onBook;
 
   @override
@@ -301,7 +288,7 @@ class _ServiceCard extends StatelessWidget {
               Text(
                 service.priceFrom == null
                     ? 'On request'
-                    : 'from ${money(service.priceFrom)}',
+                    : 'from ${money(service.priceFrom, currency: currency)}',
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,

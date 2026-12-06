@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,13 +23,17 @@ class Session extends ChangeNotifier {
   static const _kRefresh = 'noventiq.refresh';
 
   User? user;
+  PublicSite? site;
   bool ready = false;
+  bool siteLoading = false;
+  String? siteError;
 
   bool get isSignedIn => user != null;
   bool get isStaff => user?.canActAsAgent ?? false;
   bool get isOwner => user?.isOwner ?? false;
 
   Future<void> restore() async {
+    unawaited(refreshSite());
     api.accessToken = prefs.getString(_kAccess);
     api.refreshToken = prefs.getString(_kRefresh);
 
@@ -37,13 +43,37 @@ class Session extends ChangeNotifier {
         user = User.fromJson(data as Map<String, dynamic>);
       } on ApiException catch (error) {
         if (error.statusCode == 401 || error.statusCode == 0) {
-          // Offline: keep the stored session but show the sign-in screen.
+          // Do not keep a session that could not be validated.
           await _clearLocal();
         }
       }
     }
     ready = true;
     notifyListeners();
+  }
+
+  Future<void> refreshSite() async {
+    if (siteLoading) return;
+    siteLoading = true;
+    siteError = null;
+    notifyListeners();
+
+    try {
+      final data = await api.get('/site/');
+      if (data is! Map<String, dynamic>) {
+        throw const FormatException('The public site response is invalid.');
+      }
+      site = PublicSite.fromJson(data);
+    } on ApiException catch (error) {
+      site = null;
+      siteError = error.message;
+    } on FormatException catch (error) {
+      site = null;
+      siteError = error.message;
+    } finally {
+      siteLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> login({
@@ -73,16 +103,55 @@ class Session extends ChangeNotifier {
     required String password,
     required String password2,
   }) async {
-    await api.post('/auth/register/', body: {
-      'username': username.trim(),
-      'first_name': firstName.trim(),
-      'last_name': lastName.trim(),
-      'email': email.trim(),
-      'phone': phone.trim(),
-      'password': password,
-      'password2': password2,
-    });
+    await api.post(
+      '/auth/register/',
+      body: {
+        'username': username.trim(),
+        'first_name': firstName.trim(),
+        'last_name': lastName.trim(),
+        'email': email.trim(),
+        'phone': phone.trim(),
+        'password': password,
+        'password2': password2,
+      },
+    );
     await login(username: username, password: password);
+  }
+
+  Future<void> updateProfile({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String phone,
+    String? bio,
+  }) async {
+    final data = await api.patch(
+      '/me/',
+      body: {
+        'first_name': firstName.trim(),
+        'last_name': lastName.trim(),
+        'email': email.trim(),
+        'phone': phone.trim(),
+        if (bio != null) 'bio': bio.trim(),
+      },
+    );
+    user = User.fromJson(data as Map<String, dynamic>);
+    notifyListeners();
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    await api.post(
+      '/auth/password/',
+      body: {
+        'old_password': currentPassword,
+        'new_password1': newPassword,
+        'new_password2': confirmPassword,
+      },
+    );
   }
 
   Future<void> logout() async {

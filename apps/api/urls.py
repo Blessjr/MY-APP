@@ -19,6 +19,7 @@ urlpatterns = [
     path("auth/register/", views.RegisterView.as_view(), name="register"),
     path("auth/token/", TokenObtainPairView.as_view(), name="token"),
     path("auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("auth/password/", views.PasswordChangeView.as_view(), name="password_change"),
     path("site/", views.PublicSiteView.as_view(), name="site"),
     path("enquiries/", views.EnquiryCreateView.as_view(), name="enquiry_create"),
     path("me/", views.MeView.as_view(), name="me"),

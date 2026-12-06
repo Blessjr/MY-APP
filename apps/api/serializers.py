@@ -1,5 +1,6 @@
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.templatetags.static import static
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
@@ -27,7 +28,19 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ("id", "username", "name", "role", "role_label", "email", "phone", "avatar", "bio")
+        fields = (
+            "id",
+            "username",
+            "name",
+            "first_name",
+            "last_name",
+            "role",
+            "role_label",
+            "email",
+            "phone",
+            "avatar",
+            "bio",
+        )
         read_only_fields = fields
 
     @extend_schema_field(serializers.CharField(allow_null=True))
@@ -62,6 +75,34 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
                 "An account with this email already exists."
             )
         return value
+
+
+class PasswordChangeSerializer(serializers.Serializer):
+    """Authenticated password change used by the mobile client."""
+
+    old_password = serializers.CharField(write_only=True, trim_whitespace=False)
+    new_password1 = serializers.CharField(write_only=True, trim_whitespace=False)
+    new_password2 = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate_old_password(self, value):
+        user = self.context["request"].user
+        if not user.check_password(value):
+            raise serializers.ValidationError("Your current password is incorrect.")
+        return value
+
+    def validate(self, attrs):
+        if attrs["new_password1"] != attrs["new_password2"]:
+            raise serializers.ValidationError(
+                {"new_password2": "The passwords do not match."}
+            )
+        _validate_password(attrs["new_password1"], self.context["request"].user)
+        return attrs
+
+    def save(self, **kwargs):
+        user = self.context["request"].user
+        user.set_password(self.validated_data["new_password1"])
+        user.save(update_fields=["password"])
+        return user
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -128,6 +169,7 @@ class HighlightSerializer(serializers.ModelSerializer):
 
 class PublicSiteSerializer(serializers.ModelSerializer):
     logo = serializers.SerializerMethodField()
+    hero_image = serializers.SerializerMethodField()
     pillars = serializers.ListField(
         source="pillar_list",
         child=serializers.CharField(),
@@ -152,6 +194,7 @@ class PublicSiteSerializer(serializers.ModelSerializer):
             "motto",
             "pillars",
             "logo",
+            "hero_image",
             "primary_color",
             "accent_color",
             "surface_color",
@@ -172,6 +215,12 @@ class PublicSiteSerializer(serializers.ModelSerializer):
             return None
         request = self.context.get("request")
         return request.build_absolute_uri(obj.logo.url) if request else obj.logo.url
+
+    @extend_schema_field(serializers.CharField())
+    def get_hero_image(self, obj):
+        url = static("img/flyer.jpeg")
+        request = self.context.get("request")
+        return request.build_absolute_uri(url) if request else url
 
     @extend_schema_field(ContactSerializer(many=True))
     def get_contacts(self, obj):
@@ -247,6 +296,7 @@ class ServiceSerializer(serializers.ModelSerializer):
         fields = (
             "id", "title", "slug", "summary", "description", "icon",
             "price_from", "duration_minutes", "image", "agent_count",
+            "is_featured",
         )
 
     @extend_schema_field(serializers.CharField(allow_null=True))

@@ -228,6 +228,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
                       for (final booking in visible) ...[
                         BookingCard(
                           booking: booking,
+                          currency:
+                              SessionScope.of(context).site?.currency ?? 'FCFA',
                           showActions: widget.staffView,
                           showClient: widget.staffView,
                           onStatus: widget.staffView

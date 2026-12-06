@@ -1,4 +1,6 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../models/models.dart';
 
 const brandNavy = Color(0xFF0A1F44);
 const brandGold = Color(0xFFC8963E);
@@ -8,41 +10,72 @@ const brandInk = Color(0xFF0F1420);
 const brandMuted = Color(0xFF667085);
 const brandLine = Color(0xFFE7E2D9);
 
-ThemeData buildAppTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: brandNavy).copyWith(
-    primary: brandNavy,
+Color _siteColor(String? value, Color fallback) {
+  if (value == null) return fallback;
+  return Color(0xFF000000 | int.parse(value.substring(1), radix: 16));
+}
+
+ThemeData buildAppTheme({PublicSite? site}) {
+  final primary = _siteColor(site?.primaryColor, brandNavy);
+  final accent = _siteColor(site?.accentColor, brandGold);
+  final surface = _siteColor(site?.surfaceColor, brandSurface);
+  final ink = _siteColor(site?.textColor, brandInk);
+  final accentStrong = Color.lerp(accent, Colors.black, 0.38)!;
+  final line = Color.lerp(surface, ink, 0.08)!;
+  final scheme = ColorScheme.fromSeed(seedColor: primary).copyWith(
+    primary: primary,
     onPrimary: Colors.white,
-    secondary: brandGold,
-    onSecondary: brandNavy,
+    secondary: accent,
+    onSecondary: primary,
     surface: Colors.white,
-    onSurface: brandInk,
-    surfaceContainer: const Color(0xFFFCFBF8),
+    onSurface: ink,
+    surfaceContainer: Color.lerp(surface, Colors.white, 0.4)!,
     surfaceContainerLowest: Colors.white,
-    surfaceContainerLow: brandSurface,
-    outline: brandLine,
-    outlineVariant: brandLine,
+    surfaceContainerLow: surface,
+    outline: line,
+    outlineVariant: line,
   );
 
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: brandSurface,
+    scaffoldBackgroundColor: surface,
   );
 
+  final textTheme = base.textTheme
+      .apply(bodyColor: ink, displayColor: ink)
+      .copyWith(
+        displayLarge: base.textTheme.displayLarge?.copyWith(fontFamily: 'Sora'),
+        displayMedium: base.textTheme.displayMedium?.copyWith(
+          fontFamily: 'Sora',
+        ),
+        displaySmall: base.textTheme.displaySmall?.copyWith(fontFamily: 'Sora'),
+        headlineLarge: base.textTheme.headlineLarge?.copyWith(
+          fontFamily: 'Sora',
+        ),
+        headlineMedium: base.textTheme.headlineMedium?.copyWith(
+          fontFamily: 'Sora',
+        ),
+        headlineSmall: base.textTheme.headlineSmall?.copyWith(
+          fontFamily: 'Sora',
+        ),
+        titleLarge: base.textTheme.titleLarge?.copyWith(fontFamily: 'Sora'),
+        titleMedium: base.textTheme.titleMedium?.copyWith(fontFamily: 'Sora'),
+        titleSmall: base.textTheme.titleSmall?.copyWith(fontFamily: 'Sora'),
+      );
+
   return base.copyWith(
-    textTheme: base.textTheme.apply(
-      bodyColor: brandInk,
-      displayColor: brandInk,
-    ),
-    appBarTheme: const AppBarTheme(
+    textTheme: textTheme,
+    appBarTheme: AppBarTheme(
       backgroundColor: Colors.white,
-      foregroundColor: brandInk,
+      foregroundColor: ink,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       centerTitle: false,
       toolbarHeight: 68,
       titleTextStyle: TextStyle(
-        color: brandInk,
+        fontFamily: 'Sora',
+        color: ink,
         fontSize: 16,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.3,
@@ -59,7 +92,7 @@ ThemeData buildAppTheme() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: brandNavy,
+        backgroundColor: primary,
         foregroundColor: Colors.white,
         minimumSize: const Size(0, 52),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -68,7 +101,7 @@ ThemeData buildAppTheme() {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: brandNavy,
+        foregroundColor: primary,
         minimumSize: const Size(0, 52),
         side: BorderSide(color: scheme.outlineVariant),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -76,11 +109,11 @@ ThemeData buildAppTheme() {
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: brandGoldDark),
+      style: TextButton.styleFrom(foregroundColor: accentStrong),
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
-        foregroundColor: brandNavy,
+        foregroundColor: primary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
@@ -98,7 +131,7 @@ ThemeData buildAppTheme() {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: brandNavy, width: 1.5),
+        borderSide: BorderSide(color: primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -113,7 +146,7 @@ ThemeData buildAppTheme() {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       height: 72,
-      indicatorColor: brandGold.withValues(alpha: 0.16),
+      indicatorColor: accent.withValues(alpha: 0.16),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
           fontSize: 11,
@@ -121,7 +154,7 @@ ThemeData buildAppTheme() {
               ? FontWeight.w700
               : FontWeight.w500,
           color: states.contains(WidgetState.selected)
-              ? brandNavy
+              ? primary
               : const Color(0xFF6B7280),
         ),
       ),
@@ -129,14 +162,14 @@ ThemeData buildAppTheme() {
         (states) => IconThemeData(
           size: 22,
           color: states.contains(WidgetState.selected)
-              ? brandNavy
+              ? primary
               : const Color(0xFF6B7280),
         ),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: brandNavy,
+      backgroundColor: primary,
       contentTextStyle: const TextStyle(color: Colors.white),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),

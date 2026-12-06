@@ -21,11 +21,13 @@ class ApiException implements Exception {
 class ApiClient {
   ApiClient({
     required this.baseUrl,
+    http.Client? client,
     this.onTokens,
     this.onUnauthorized,
-  });
+  }) : _client = client ?? http.Client();
 
   final String baseUrl;
+  final http.Client _client;
   void Function(String access, String refresh)? onTokens;
   void Function()? onUnauthorized;
 
@@ -33,9 +35,9 @@ class ApiClient {
   String? refreshToken;
 
   Map<String, String> get _headers => {
-        'Accept': 'application/json',
-        if (accessToken != null) 'Authorization': 'Bearer $accessToken',
-      };
+    'Accept': 'application/json',
+    if (accessToken != null) 'Authorization': 'Bearer $accessToken',
+  };
 
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
       _send('GET', path, query: query);
@@ -67,8 +69,9 @@ class ApiClient {
         ..headers['Content-Type'] = 'application/json';
       if (body != null) request.body = jsonEncode(body);
 
-      final streamed =
-          await request.send().timeout(const Duration(seconds: 25));
+      final streamed = await _client
+          .send(request)
+          .timeout(const Duration(seconds: 25));
       response = await http.Response.fromStream(streamed);
     } on TimeoutException {
       throw ApiException(0, 'The server took too long to respond.');
@@ -86,8 +89,13 @@ class ApiClient {
         path != '/auth/token/refresh/') {
       final refreshed = await _refresh();
       if (refreshed) {
-        return _send(method, path,
-            query: query, body: body, allowRefresh: false);
+        return _send(
+          method,
+          path,
+          query: query,
+          body: body,
+          allowRefresh: false,
+        );
       }
       onUnauthorized?.call();
     }
@@ -106,7 +114,7 @@ class ApiClient {
 
   Future<bool> _refresh() async {
     try {
-      final response = await http
+      final response = await _client
           .post(
             Uri.parse('$baseUrl/auth/token/refresh/'),
             headers: {'Content-Type': 'application/json'},

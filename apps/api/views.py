@@ -40,6 +40,7 @@ from .serializers import (
     OwnerAgentResponseSerializer,
     OwnerAgentSummarySerializer,
     OwnerAgentUpdateSerializer,
+    PasswordChangeSerializer,
     ProfileUpdateSerializer,
     PublicSiteSerializer,
     RegisterSerializer,
@@ -77,6 +78,24 @@ class MeView(APIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(UserSerializer(request.user, context={"request": request}).data)
+
+
+class PasswordChangeView(APIView):
+    """Change the signed-in user's password (used by the mobile app)."""
+
+    throttle_scope = "auth"
+
+    @extend_schema(
+        request=PasswordChangeSerializer,
+        responses={200: OpenApiResponse(description="Password updated.")},
+    )
+    def post(self, request):
+        serializer = PasswordChangeSerializer(
+            data=request.data, context={"request": request}
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response({"detail": "Your password has been updated."})
 
 
 class PublicSiteView(APIView):

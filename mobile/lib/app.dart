@@ -3,7 +3,7 @@
 import 'core/session.dart';
 import 'core/theme.dart';
 import 'screens/home_shell.dart';
-import 'screens/login_screen.dart';
+import 'screens/public_shell.dart';
 import 'widgets/ui.dart';
 
 /// Makes [Session] reachable from any widget and rebuilds dependants on change.
@@ -30,11 +30,14 @@ class NoventiqApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return SessionScope(
       session: session,
-      child: MaterialApp(
-        title: 'NOVENTIQ Technologies',
-        debugShowCheckedModeBanner: false,
-        theme: buildAppTheme(),
-        home: const _Root(),
+      child: AnimatedBuilder(
+        animation: session,
+        builder: (context, _) => MaterialApp(
+          title: session.site?.businessName ?? 'NOVENTIQ Technologies',
+          debugShowCheckedModeBanner: false,
+          theme: buildAppTheme(site: session.site),
+          home: const _Root(),
+        ),
       ),
     );
   }
@@ -47,7 +50,7 @@ class _Root extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = SessionScope.of(context);
     if (!session.ready) return const _Splash();
-    if (!session.isSignedIn) return const LoginScreen();
+    if (!session.isSignedIn) return const PublicShell();
     return const HomeShell();
   }
 }

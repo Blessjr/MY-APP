@@ -170,8 +170,9 @@ in 30-minute steps (60-minute service = 5 slots in a 09:00–12:00 window).
 
 ## Flutter app
 
-The app lives in `mobile/`. It signs in with the same API users, supports client
-self-registration, service/agent browsing, live slot selection, booking,
+The app lives in `mobile/`. Guests can browse the live website content, services
+and contact options before signing in. It uses the same API users, supports
+client self-registration, service/agent browsing, live slot selection, booking,
 cancellation, agent bookings, schedule/time-off and an activity log. Owners can
 use it in agent mode; owner reports live in the web dashboard.
 
@@ -179,13 +180,23 @@ use it in agent mode; owner reports live in the web dashboard.
 cd mobile
 flutter pub get
 
-# Web (current machine has no Android SDK)
+# Flutter web
 flutter run -d chrome --web-port 3000 `
   --dart-define=API_BASE=http://127.0.0.1:8000/api
 
 # Android emulator instead of a browser
 flutter run --dart-define=API_BASE=http://10.0.2.2:8000/api
 ```
+
+For a release APK, use the deployed Django API's HTTPS URL:
+
+```powershell
+flutter build apk --release `
+  --dart-define=API_BASE=https://api.example.com/api
+```
+
+Replace `https://api.example.com/api` with the actual deployment URL before
+building; the example is not a configured production endpoint.
 
 Build checks:
 

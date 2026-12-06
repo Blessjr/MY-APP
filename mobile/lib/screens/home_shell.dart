@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/theme.dart';
 import '../models/models.dart';
 import '../widgets/ui.dart';
 import 'activity_screen.dart';
@@ -41,6 +40,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final session = SessionScope.of(context);
     final user = session.user!;
+    final colors = Theme.of(context).colorScheme;
 
     final screens = session.isStaff
         ? <Widget>[
@@ -112,39 +112,46 @@ class _HomeShellState extends State<HomeShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Row(
+        title: Row(
           children: [
-            BrandMark(size: 36),
-            SizedBox(width: 11),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'NOVENTIQ',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.4,
+            CompanyMark(size: 36, site: session.site),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    session.site?.businessName ?? 'NOVENTIQ Technologies',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  'TECHNOLOGIES',
-                  style: TextStyle(
-                    color: Color(0xFF667085),
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.6,
+                  const SizedBox(height: 2),
+                  Text(
+                    session.site?.tagline.isNotEmpty == true
+                        ? session.site!.tagline
+                        : 'CLIENT & TEAM PORTAL',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xFF667085),
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.6,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: brandLine),
+          child: Container(height: 1, color: colors.outlineVariant),
         ),
         actions: [
           Padding(
@@ -156,17 +163,19 @@ class _HomeShellState extends State<HomeShell> {
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFBF6EB),
+                  color: colors.secondary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: const Color(0xFFEAD9B4)),
+                  border: Border.all(
+                    color: Color.lerp(colors.secondary, Colors.white, 0.6)!,
+                  ),
                 ),
                 child: Text(
                   user.roleLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
-                    color: brandGoldDark,
+                    color: Color.lerp(colors.secondary, Colors.black, 0.38),
                   ),
                 ),
               ),

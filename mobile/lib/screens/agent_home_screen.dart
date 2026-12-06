@@ -174,6 +174,7 @@ class _AgentHomeScreenState extends State<AgentHomeScreen> {
                       for (final booking in today) ...[
                         BookingCard(
                           booking: booking,
+                          currency: session.site?.currency ?? 'FCFA',
                           showActions: true,
                           showClient: true,
                           onStatus: (status) => _setStatus(booking, status),

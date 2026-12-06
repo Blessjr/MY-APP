@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/api_client.dart';
 import '../core/theme.dart';
@@ -13,6 +15,59 @@ final moneyFormat = NumberFormat.decimalPattern();
 String money(double? value, {String currency = 'FCFA'}) {
   if (value == null) return 'On request';
   return '${moneyFormat.format(value)} $currency';
+}
+
+IconData serviceIcon(String name) {
+  switch (name) {
+    case 'pen':
+      return Icons.draw_outlined;
+    case 'image':
+      return Icons.image_outlined;
+    case 'palette':
+      return Icons.palette_outlined;
+    case 'code-app':
+      return Icons.devices_outlined;
+    case 'wrench':
+      return Icons.build_outlined;
+    case 'gear':
+      return Icons.settings_outlined;
+    case 'headset':
+      return Icons.support_agent_outlined;
+    case 'shield':
+      return Icons.verified_user_outlined;
+    case 'clock':
+      return Icons.schedule_outlined;
+    case 'check':
+      return Icons.check_circle_outline;
+    default:
+      return Icons.design_services_outlined;
+  }
+}
+
+Future<void> openExternalLink(BuildContext context, String value) async {
+  final uri = Uri.tryParse(value);
+  if (uri == null || !uri.hasScheme) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('This contact link is not available.')),
+    );
+    return;
+  }
+
+  bool opened;
+  try {
+    opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } on PlatformException catch (error) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error.message ?? 'Could not open this link.')),
+    );
+    return;
+  }
+
+  if (!context.mounted || opened) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text('No app is available to open this link.')),
+  );
 }
 
 class BrandMark extends StatelessWidget {
@@ -47,6 +102,29 @@ class BrandMark extends StatelessWidget {
           fontSize: size * 0.45,
           fontWeight: FontWeight.w800,
         ),
+      ),
+    );
+  }
+}
+
+class CompanyMark extends StatelessWidget {
+  const CompanyMark({super.key, required this.site, this.size = 38});
+
+  final PublicSite? site;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final logo = site?.logo;
+    if (logo == null) return BrandMark(size: size);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.2),
+      child: Image.network(
+        logo,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) => BrandMark(size: size),
       ),
     );
   }
@@ -219,8 +297,12 @@ class ScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = onDark ? Colors.white : brandInk;
-    final muted = onDark ? Colors.white70 : const Color(0xFF6B7280);
+    final colors = Theme.of(context).colorScheme;
+    final color = onDark ? Colors.white : colors.onSurface;
+    final muted = onDark ? Colors.white70 : brandMuted;
+    final eyebrowColor = onDark
+        ? colors.secondary
+        : Color.lerp(colors.secondary, Colors.black, 0.38)!;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -231,8 +313,8 @@ class ScreenHeader extends StatelessWidget {
               if (eyebrow != null) ...[
                 Text(
                   eyebrow!.toUpperCase(),
-                  style: const TextStyle(
-                    color: brandGoldDark,
+                  style: TextStyle(
+                    color: eyebrowColor,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.6,
@@ -247,6 +329,7 @@ class ScreenHeader extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.7,
                   height: 1.12,
+                  fontFamily: 'Sora',
                   color: color,
                 ),
               ),

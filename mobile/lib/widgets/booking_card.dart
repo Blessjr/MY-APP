@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 import '../models/models.dart';
@@ -10,6 +10,7 @@ class BookingCard extends StatelessWidget {
     required this.booking,
     this.showActions = false,
     this.showClient = false,
+    this.currency = 'FCFA',
     this.onStatus,
     this.onCancel,
   });
@@ -17,6 +18,7 @@ class BookingCard extends StatelessWidget {
   final Booking booking;
   final bool showActions;
   final bool showClient;
+  final String currency;
   final void Function(String status)? onStatus;
   final VoidCallback? onCancel;
 
@@ -60,7 +62,10 @@ class BookingCard extends StatelessWidget {
           if (!showClient && booking.agentName.isNotEmpty)
             _iconRow(Icons.support_agent, 'with ${booking.agentName}'),
           if (booking.price != null)
-            _iconRow(Icons.payments_outlined, money(booking.price)),
+            _iconRow(
+              Icons.payments_outlined,
+              money(booking.price, currency: currency),
+            ),
           if (booking.notes.trim().isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -144,10 +149,7 @@ class BookingCard extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                fontSize: 12.5,
-                color: Color(0xFF4B5563),
-              ),
+              style: const TextStyle(fontSize: 12.5, color: Color(0xFF4B5563)),
             ),
           ),
         ],
@@ -172,7 +174,10 @@ class BookingCard extends StatelessWidget {
           side: BorderSide(color: color.withValues(alpha: 0.35)),
           minimumSize: const Size(0, 38),
           visualDensity: VisualDensity.compact,
-          textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       );
     }

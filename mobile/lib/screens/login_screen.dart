@@ -50,8 +50,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final site = SessionScope.of(context).site;
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: brandSurface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -63,9 +65,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(26, 30, 26, 28),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [brandNavy, Color(0xFF14315F)],
+                        colors: [
+                          colors.primary,
+                          Color.lerp(colors.primary, Colors.black, 0.18)!,
+                        ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -74,23 +79,25 @@ class _LoginScreenState extends State<LoginScreen> {
                         topRight: Radius.circular(28),
                       ),
                     ),
-                    child: const Column(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        BrandMark(size: 52, light: true),
-                        SizedBox(height: 18),
+                        CompanyMark(site: site, size: 52),
+                        const SizedBox(height: 18),
                         Text(
-                          'CLIENT & TEAM PORTAL',
+                          site?.tagline.isNotEmpty == true
+                              ? site!.tagline
+                              : 'CLIENT & TEAM PORTAL',
                           style: TextStyle(
-                            color: brandGold,
+                            color: colors.secondary,
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.8,
                           ),
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         Text(
-                          'NOVENTIQ Technologies',
+                          site?.businessName ?? 'NOVENTIQ Technologies',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 23,
@@ -98,9 +105,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             letterSpacing: -0.3,
                           ),
                         ),
-                        SizedBox(height: 6),
+                        const SizedBox(height: 6),
                         Text(
-                          'Innovation. Precision. Excellence.',
+                          site?.motto.isNotEmpty == true
+                              ? site!.motto
+                              : 'Innovation. Precision. Excellence.',
                           style: TextStyle(
                             color: Colors.white70,
                             fontSize: 12.5,

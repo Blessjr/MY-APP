@@ -94,6 +94,7 @@ class SharedProductApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["business_name"], "Shared Product")
         self.assertEqual(response.data["currency"], "USD")
+        self.assertTrue(response.data["hero_image"].endswith("/static/img/flyer.jpeg"))
         self.assertEqual(response.data["contacts"][0]["label"], "Sales")
         self.assertIn("wa.me/", response.data["contacts"][0]["link"])
         self.assertEqual(response.data["locations"][0]["single_line"], "100 Main Street – Douala – Cameroon")
@@ -132,6 +133,18 @@ class SharedProductApiTests(APITestCase):
         response = self.client.post("/api/enquiries/", payload)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertFalse(Enquiry.objects.exists())
+
+    def test_public_services_include_homepage_featured_flag(self):
+        self.service.is_featured = True
+        self.service.save(update_fields=["is_featured"])
+
+        response = self.client.get("/api/services/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        data = response.data
+        services = data.get("results", data) if isinstance(data, dict) else data
+        featured = next(row for row in services if row["id"] == self.service.pk)
+        self.assertTrue(featured["is_featured"])
 
     def test_profile_patch_updates_only_the_authenticated_user(self):
         self.client.force_authenticate(self.client_user)
@@ -275,6 +288,38 @@ class SharedProductApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.agent.refresh_from_db()
         self.assertEqual(self.agent.role, User.Role.AGENT)
+
+    def test_authenticated_user_can_change_password_via_api(self):
+        self.client.force_authenticate(self.client_user)
+
+        response = self.client.post(
+            "/api/auth/password/",
+            {
+                "old_password": "test-pass-123",
+                "new_password1": "Fresh-pass-9942!",
+                "new_password2": "Fresh-pass-9942!",
+            },
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.client_user.refresh_from_db()
+        self.assertTrue(self.client_user.check_password("Fresh-pass-9942!"))
+
+    def test_password_change_rejects_a_wrong_current_password(self):
+        self.client.force_authenticate(self.client_user)
+
+        response = self.client.post(
+            "/api/auth/password/",
+            {
+                "old_password": "wrong-password",
+                "new_password1": "Fresh-pass-9942!",
+                "new_password2": "Fresh-pass-9942!",
+            },
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.client_user.refresh_from_db()
+        self.assertTrue(self.client_user.check_password("test-pass-123"))
 
     def test_booking_contacts_are_included_for_authorized_booking_parties(self):
         self.agent.phone = "+237 600 000 002"
