@@ -322,13 +322,19 @@ class _ServiceDetail extends StatelessWidget {
                       leading: Icon(
                         contact.kind == 'email'
                             ? Icons.email_outlined
-                            : Icons.chat_outlined,
+                            : contact.kind == 'phone' || contact.kind == 'whatsapp'
+                                ? Icons.chat_outlined
+                                : Icons.link,
                         color: colors.primary,
                       ),
                       title: Text(contact.value),
-                      subtitle: contact.isWhatsAppLink
-                          ? const Text('Opens WhatsApp')
-                          : null,
+                      subtitle: Text(
+                        contact.isWhatsAppLink
+                            ? 'Opens WhatsApp'
+                            : contact.label.isNotEmpty
+                                ? contact.label
+                                : contact.kind,
+                      ),
                       onTap: () => openExternalLink(context, contact.link),
                     ),
                 ],
