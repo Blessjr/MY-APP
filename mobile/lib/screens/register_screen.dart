@@ -21,6 +21,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _phone = TextEditingController();
   final _password = TextEditingController();
   final _password2 = TextEditingController();
+  bool _showPassword = false;
+  bool _showPassword2 = false;
   bool _busy = false;
   String? _error;
 
@@ -186,18 +188,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       TextFormField(
                         controller: _phone,
                         keyboardType: TextInputType.phone,
+                        autofillHints: const [AutofillHints.telephoneNumber],
                         decoration: const InputDecoration(
-                          labelText: 'Phone (optional)',
+                          labelText: 'Phone / WhatsApp (optional)',
                           prefixIcon: Icon(Icons.phone_outlined),
+                          helperText:
+                              'Include your country code so we can reach you on WhatsApp.',
                         ),
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
                         controller: _password,
-                        obscureText: true,
-                        decoration: const InputDecoration(
+                        obscureText: !_showPassword,
+                        autofillHints: const [AutofillHints.newPassword],
+                        decoration: InputDecoration(
                           labelText: 'Password',
-                          prefixIcon: Icon(Icons.lock_outline),
+                          prefixIcon: const Icon(Icons.lock_outline),
+                          suffixIcon: IconButton(
+                            onPressed: () => setState(
+                              () => _showPassword = !_showPassword,
+                            ),
+                            tooltip: _showPassword
+                                ? 'Hide password'
+                                : 'Show password',
+                            icon: Icon(
+                              _showPassword
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                            ),
+                          ),
                         ),
                         validator: (value) {
                           if ((value ?? '').length < 8) {
@@ -209,10 +228,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const SizedBox(height: 14),
                       TextFormField(
                         controller: _password2,
-                        obscureText: true,
-                        decoration: const InputDecoration(
+                        obscureText: !_showPassword2,
+                        autofillHints: const [AutofillHints.newPassword],
+                        decoration: InputDecoration(
                           labelText: 'Confirm password',
-                          prefixIcon: Icon(Icons.lock_reset),
+                          prefixIcon: const Icon(Icons.lock_reset),
+                          suffixIcon: IconButton(
+                            onPressed: () => setState(
+                              () => _showPassword2 = !_showPassword2,
+                            ),
+                            tooltip: _showPassword2
+                                ? 'Hide password'
+                                : 'Show password',
+                            icon: Icon(
+                              _showPassword2
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                            ),
+                          ),
                         ),
                         validator: (value) => value != _password.text
                             ? 'Passwords do not match'
