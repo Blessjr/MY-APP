@@ -38,29 +38,29 @@
 </form>
 
 <div class="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-rest">
-  <table class="min-w-full divide-y divide-slate-100 text-sm">
+  <table class="table-stack min-w-full divide-y divide-slate-100 text-sm">
     <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
       <tr>
-        <th class="px-4 py-3">When</th>
-        <th class="px-4 py-3">Service</th>
-        <th class="px-4 py-3">Client</th>
-        {% if request.user.is_owner %}<th class="px-4 py-3">Agent</th>{% endif %}
-        <th class="px-4 py-3">Status</th>
-        <th class="px-4 py-3 text-right">Actions</th>
+        <th scope="col" class="px-4 py-3">When</th>
+        <th scope="col" class="px-4 py-3">Service</th>
+        <th scope="col" class="px-4 py-3">Client</th>
+        {% if request.user.is_owner %}<th scope="col" class="px-4 py-3">Agent</th>{% endif %}
+        <th scope="col" class="px-4 py-3">Status</th>
+        <th scope="col" class="px-4 py-3 text-right">Actions</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-slate-100">
       {% for booking in bookings %}
         <tr class="align-top">
-          <td class="whitespace-nowrap px-4 py-4">
+          <td class="whitespace-nowrap px-4 py-4" data-label="When">
             <p class="font-semibold text-ink">{{ booking.scheduled_for|date:"j M Y" }}</p>
             <p class="text-xs text-slate-500">{{ booking.scheduled_for|date:"H:i" }} · {{ booking.duration_minutes }}m</p>
           </td>
-          <td class="px-4 py-4">
+          <td class="px-4 py-4" data-label="Service">
             <p class="font-medium text-ink">{{ booking.service_name }}</p>
             <p class="text-xs font-mono text-slate-400">{{ booking.reference }}</p>
           </td>
-          <td class="px-4 py-4 text-slate-600">
+          <td class="px-4 py-4 text-slate-600" data-label="Client">
             {{ booking.client.display_name }}
             {% if booking.client.phone %}
               {% if booking.client.whatsapp_href %}
@@ -72,9 +72,9 @@
               {% endif %}
             {% endif %}
           </td>
-          {% if request.user.is_owner %}<td class="px-4 py-4 text-slate-600">{{ booking.agent.display_name|default:"—" }}</td>{% endif %}
-          <td class="px-4 py-4">{% include "dashboard/_status.html" %}</td>
-          <td class="px-4 py-4">
+          {% if request.user.is_owner %}<td class="px-4 py-4 text-slate-600" data-label="Agent">{{ booking.agent.display_name|default:"—" }}</td>{% endif %}
+          <td class="px-4 py-4" data-label="Status">{% include "dashboard/_status.html" %}</td>
+          <td class="px-4 py-4" data-label="Actions">
             <div class="flex flex-wrap justify-end gap-1.5">
               {% if booking.status == 'pending' %}
                 <form method="post" action="{% url 'bookings:set_status' booking.reference %}">{% csrf_token %}<input type="hidden" name="status" value="confirmed"><button class="rounded-md bg-info px-2.5 py-1.5 text-xs font-semibold text-white transition duration-[120ms] hover:opacity-90" aria-label="Confirm booking {{ booking.reference }}">Confirm</button></form>

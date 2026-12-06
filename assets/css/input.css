@@ -109,12 +109,12 @@
   }
 
   form input[type="file"] {
-    @apply w-full cursor-pointer rounded-xl border border-slate-300 bg-white text-sm text-slate-500 shadow-sm file:mr-4 file:cursor-pointer file:border-0 file:bg-surface file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-brand hover:file:bg-slate-100;
+    @apply w-full cursor-pointer rounded-md border border-slate-300 bg-white text-sm text-slate-500 shadow-rest file:mr-4 file:cursor-pointer file:border-0 file:bg-surface file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-brand hover:file:bg-slate-100;
   }
 
   form input[aria-invalid="true"],
   form textarea[aria-invalid="true"] {
-    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+    @apply border-error focus:border-error focus:ring-error/20;
   }
 
   /* Visible keyboard focus for links and buttons; fields get a ring instead. */
@@ -240,6 +240,70 @@
   .toast {
     @apply rounded-lg border px-4 py-3 text-sm shadow-rest;
   }
+
+  /* Dashboard nav stays a comfortable 44px touch target at every size. */
+  .dash-nav :is(a, button) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Dashboard tables collapse to stacked cards on small screens. */
+@media (max-width: 639px) {
+  /* Keep every control at the 44px touch minimum on small screens. */
+  .btn-sm {
+    min-height: 2.75rem;
+  }
+
+  .table-stack thead {
+    display: none;
+  }
+
+  .table-stack,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-stack tr {
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--color-slate-200);
+    border-radius: 0.5rem;
+    background: white;
+  }
+
+  .table-stack td {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .table-stack td::before {
+    content: attr(data-label);
+    flex: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-slate-400);
+  }
+
+  .table-stack td[colspan]::before {
+    content: none;
+  }
+
+  .table-stack td[colspan] {
+    display: block;
+    text-align: center;
+  }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -278,6 +342,23 @@ html.reveal-ready [data-reveal].is-visible {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* Optional stagger for grids/lists: each child reveals 60ms after the last. */
+.reveal-stagger > [data-reveal]:nth-child(2) {
+  --reveal-delay: 60ms;
+}
+
+.reveal-stagger > [data-reveal]:nth-child(3) {
+  --reveal-delay: 120ms;
+}
+
+.reveal-stagger > [data-reveal]:nth-child(4) {
+  --reveal-delay: 180ms;
+}
+
+.reveal-stagger > [data-reveal]:nth-child(n + 5) {
+  --reveal-delay: 240ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.reveal-ready [data-reveal] {
     opacity: 1;
@@ -288,5 +369,22 @@ html.reveal-ready [data-reveal].is-visible {
   .skeleton,
   .btn.is-loading::after {
     animation: none;
+  }
+}
+
+/* Global motion gate: anything added later still respects the preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
   }
 }

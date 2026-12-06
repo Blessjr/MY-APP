@@ -27,7 +27,7 @@
           </a>
         </div>
 
-        <nav class="flex flex-col gap-0.5 p-3" aria-label="Dashboard">
+        <nav class="dash-nav flex flex-col gap-0.5 p-3" aria-label="Dashboard">
           {% with name=request.resolver_match.url_name %}
             <a href="{% url 'accounts:dashboard' %}" {% if name == 'client_dashboard' or name == 'agent_dashboard' or name == 'owner_dashboard' %}aria-current="page"{% endif %} class="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium {% if name == 'client_dashboard' or name == 'agent_dashboard' or name == 'owner_dashboard' %}bg-surface text-brand{% else %}text-slate-600 hover:bg-slate-50 hover:text-ink{% endif %}">
               {% icon 'grid' size=16 %} Overview

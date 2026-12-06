@@ -5,7 +5,7 @@
       {% if company.logo %}
         <img src="{{ company.logo.url }}" alt="{{ company.business_name }}" class="h-9 w-auto">
       {% else %}
-        <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white shadow-sm transition group-hover:scale-105" aria-hidden="true">
+        <span class="grid h-9 w-9 place-items-center rounded-md bg-brand text-white shadow-rest transition duration-[120ms] group-hover:scale-105" aria-hidden="true">
           <span class="text-sm font-bold tracking-tight">{{ company.business_name|slice:":1" }}</span>
         </span>
       {% endif %}
@@ -30,14 +30,14 @@
       {% if request.user.is_authenticated %}
         <a href="{% url 'accounts:dashboard' %}" class="btn btn-secondary btn-sm">Dashboard</a>
       {% else %}
-        <a href="{% url 'accounts:login' %}" class="text-sm font-semibold text-slate-600 transition hover:text-brand">Sign in</a>
+        <a href="{% url 'accounts:login' %}" class="text-sm font-semibold text-slate-600 transition duration-[120ms] hover:text-brand">Sign in</a>
       {% endif %}
       <a href="{% url 'enquiries:contact' %}" class="btn btn-primary btn-sm">
         Get a quote
       </a>
     </div>
 
-    <button id="nav-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+    <button id="nav-toggle" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <svg id="icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg id="icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
@@ -46,18 +46,18 @@
   <div id="mobile-menu" class="glass mx-3 hidden rounded-lg md:hidden">
     <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4" aria-label="Mobile">
       {% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
-        <a href="{% url 'core:home' %}" {% if name == 'home' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2.5 text-sm font-medium {% if name == 'home' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Home</a>
-        <a href="{% url 'services:list' %}" {% if ns == 'services' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2.5 text-sm font-medium {% if ns == 'services' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Services</a>
-        <a href="{% url 'core:about' %}" {% if name == 'about' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2.5 text-sm font-medium {% if name == 'about' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">About</a>
-        <a href="{% url 'enquiries:contact' %}" {% if name == 'contact' %}aria-current="page"{% endif %} class="rounded-lg px-3 py-2.5 text-sm font-medium {% if name == 'contact' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Contact</a>
+        <a href="{% url 'core:home' %}" {% if name == 'home' %}aria-current="page"{% endif %} class="rounded-md px-3 py-2.5 text-sm font-medium {% if name == 'home' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Home</a>
+        <a href="{% url 'services:list' %}" {% if ns == 'services' %}aria-current="page"{% endif %} class="rounded-md px-3 py-2.5 text-sm font-medium {% if ns == 'services' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Services</a>
+        <a href="{% url 'core:about' %}" {% if name == 'about' %}aria-current="page"{% endif %} class="rounded-md px-3 py-2.5 text-sm font-medium {% if name == 'about' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">About</a>
+        <a href="{% url 'enquiries:contact' %}" {% if name == 'contact' %}aria-current="page"{% endif %} class="rounded-md px-3 py-2.5 text-sm font-medium {% if name == 'contact' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Contact</a>
       {% endwith %}
       {% if request.user.is_authenticated %}
-        <a href="{% url 'accounts:dashboard' %}" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Dashboard</a>
+        <a href="{% url 'accounts:dashboard' %}" class="rounded-md px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Dashboard</a>
       {% else %}
-        <a href="{% url 'accounts:login' %}" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Sign in</a>
-        <a href="{% url 'accounts:signup' %}" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Create account</a>
+        <a href="{% url 'accounts:login' %}" class="rounded-md px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Sign in</a>
+        <a href="{% url 'accounts:signup' %}" class="rounded-md px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Create account</a>
       {% endif %}
-      <a href="{% url 'enquiries:contact' %}" class="mt-2 rounded-xl bg-brand px-4 py-3 text-center text-sm font-semibold text-white">Get a quote</a>
+      <a href="{% url 'enquiries:contact' %}" class="btn btn-primary mt-2 w-full">Get a quote</a>
     </nav>
   </div>
 </header>

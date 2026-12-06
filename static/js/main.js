@@ -41,7 +41,7 @@
   const header = document.getElementById("site-header");
   if (header) {
     const onScroll = () => {
-      header.classList.toggle("shadow-md", window.scrollY > 8);
+      header.classList.toggle("shadow-rest", window.scrollY > 8);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
