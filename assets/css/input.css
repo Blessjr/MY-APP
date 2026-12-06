@@ -249,6 +249,11 @@
 
 /* Dashboard tables collapse to stacked cards on small screens. */
 @media (max-width: 639px) {
+  /* Keep every control at the 44px touch minimum on small screens. */
+  .btn-sm {
+    min-height: 2.75rem;
+  }
+
   .table-stack thead {
     display: none;
   }
