@@ -99,7 +99,7 @@ them before sharing a public deployment.
 | Use the Flutter app | agent view | ✓ | ✓ |
 
 The owner may also take agent work; an agent can never act as an owner. Clients
-are always created with the `client` role and only see their own bookings.
+are always created with the `client` role and only see their own bookings.in
 
 All roles sign in through the same website login at `/accounts/login/`; owners
 can also use Django admin at `/admin/`. Each browser profile has its own
