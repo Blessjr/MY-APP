@@ -47,7 +47,33 @@
   <a href="{{ request.path }}" class="btn btn-secondary btn-sm">Reset</a>
 </form>
 
-<div class="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-rest">
+<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bookings in range</p>
+    <p class="mt-2 font-display text-3xl font-bold text-ink">{{ report_total }}</p>
+  </div>
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Completed</p>
+    <p class="mt-2 font-display text-3xl font-bold text-success">{{ report_completion_rate }}%</p>
+  </div>
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Booked value</p>
+    <p class="mt-2 font-display text-3xl font-bold text-ink">{{ report_value|floatformat:0 }}</p>
+    <p class="mt-1 text-xs text-slate-400">{{ company.currency }}</p>
+  </div>
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Completed value</p>
+    <p class="mt-2 font-display text-3xl font-bold text-ink">{{ report_completed_value|floatformat:0 }}</p>
+    <p class="mt-1 text-xs text-slate-400">{{ company.currency }}</p>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+  {% include "dashboard/partials/rank_list.html" with title="Bookings by agent" subtitle="Top agents in this range" rows=agent_rank empty_message="No agent bookings in this period." %}
+  {% include "dashboard/partials/donut_chart.html" with title="Status mix" subtitle="Filtered bookings" segments=status_chart.segments total=status_chart.total conic=status_chart.conic center_label=status_chart.center_label %}
+</div>
+
+<div class="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-rest">
   <table class="table-stack min-w-full divide-y divide-slate-100 text-sm">
     <thead class="bg-surface text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
       <tr>

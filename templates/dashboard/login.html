@@ -54,7 +54,7 @@
         </div>
 
         <h2 class="mt-6 font-display text-3xl font-bold tracking-tight text-ink lg:mt-0">Welcome back</h2>
-        <p class="mt-2 text-sm text-slate-500">Sign in with your own account to open the dashboard for your role. To keep users signed in at the same time on one computer, use a separate Chrome profile for each person.</p>
+        <p class="mt-2 text-sm text-slate-500">Sign in with your own account to open the dashboard for your role — client, agent or owner.</p>
 
         {% if form.non_field_errors %}
           <div class="mt-5 rounded-md border border-error/30 bg-error-subtle px-4 py-3 text-sm text-error" role="alert">
@@ -101,7 +101,7 @@
       </div>
 
       <p class="mt-5 text-center text-xs text-slate-400">
-        Owner, agent and client accounts each use their own credentials. Separate windows in the same Chrome profile share one login. Staff accounts are created by the business owner.
+        Owner, agent and client accounts each use their own credentials. Staff accounts are created by the business owner.
         <a href="{% url 'enquiries:contact' %}" class="font-semibold text-slate-500 hover:text-brand">Contact us</a> if you need access.
       </p>
     </div>

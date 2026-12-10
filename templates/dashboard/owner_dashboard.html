@@ -24,7 +24,7 @@
 </div>
 
 <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-  <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-rest">
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
     <div class="flex items-center justify-between">
       <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bookings this month</p>
       <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand/5 text-brand">{% icon 'calendar' size=17 %}</span>
@@ -32,7 +32,7 @@
     <p class="mt-2 font-display text-3xl font-bold text-ink">{{ bookings_month }}</p>
     <p class="mt-1 text-xs text-slate-400">{{ bookings_total }} all time</p>
   </div>
-  <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-rest">
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
     <div class="flex items-center justify-between">
       <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Awaiting confirmation</p>
       <span class="grid h-9 w-9 place-items-center rounded-md bg-warning-subtle text-warning">{% icon 'bolt' size=17 %}</span>
@@ -40,15 +40,15 @@
     <p class="mt-2 font-display text-3xl font-bold text-warning">{{ count_pending }}</p>
     <p class="mt-1 text-xs text-slate-400">{{ count_confirmed }} confirmed</p>
   </div>
-  <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-rest">
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
     <div class="flex items-center justify-between">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Completed</p>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Completion rate</p>
       <span class="grid h-9 w-9 place-items-center rounded-md bg-success-subtle text-success">{% icon 'check' size=17 %}</span>
     </div>
-    <p class="mt-2 font-display text-3xl font-bold text-success">{{ count_completed }}</p>
-    <p class="mt-1 text-xs text-slate-400">{{ count_cancelled }} cancelled</p>
+    <p class="mt-2 font-display text-3xl font-bold text-success">{{ completion_rate }}%</p>
+    <p class="mt-1 text-xs text-slate-400">{{ count_completed }} completed · {{ count_cancelled }} cancelled</p>
   </div>
-  <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-rest">
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
     <div class="flex items-center justify-between">
       <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Booked value</p>
       <span class="grid h-9 w-9 place-items-center rounded-md bg-accent/10 text-accent-strong">{% icon 'wallet' size=17 %}</span>
@@ -58,8 +58,13 @@
   </div>
 </div>
 
+<div class="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+  {% include "dashboard/partials/bar_chart.html" with title="Booking volume" subtitle="Scheduled bookings over the last 14 days" bars=trend metric=trend_total metric_suffix="booked" show_sublabel=True %}
+  {% include "dashboard/partials/donut_chart.html" with title="Status mix" subtitle="Every booking on record" segments=status_chart.segments total=status_chart.total conic=status_chart.conic center_label=status_chart.center_label %}
+</div>
+
 <div class="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-  <div class="rounded-lg border border-slate-200 bg-white shadow-rest">
+  <div class="rounded-xl border border-slate-200 bg-white shadow-rest">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
       <h2 class="font-display text-sm font-semibold text-ink">Agent performance</h2>
       <a href="{% url 'accounts:owner_agents' %}" class="text-xs font-semibold text-accent-strong hover:underline">Manage agents</a>
@@ -93,24 +98,62 @@
     </div>
   </div>
 
-  <div class="rounded-lg border border-slate-200 bg-white shadow-rest">
+  {% include "dashboard/partials/rank_list.html" with title="Top services" subtitle="Most requested" rows=top_services empty_message="No service bookings yet." %}
+</div>
+
+<div class="mt-6 grid gap-6 sm:grid-cols-2">
+  <div class="rounded-xl border border-slate-200 bg-white shadow-rest">
     <div class="border-b border-slate-100 px-5 py-4">
       <h2 class="font-display text-sm font-semibold text-ink">Recent activity</h2>
     </div>
     <ul class="divide-y divide-slate-100">
       {% for item in recent_activity %}
-        <li class="px-5 py-3">
-          <p class="text-sm text-ink">{{ item.message }}</p>
-          <p class="mt-0.5 text-[11px] text-slate-400">{{ item.user.display_name }} · {{ item.created_at|timesince }} ago</p>
+        <li class="flex items-start gap-3 px-5 py-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+          <div class="min-w-0">
+            <p class="text-sm text-ink">{{ item.message }}</p>
+            <p class="mt-0.5 text-[11px] text-slate-400">{{ item.user.display_name }} · {{ item.created_at|timesince }} ago</p>
+          </div>
         </li>
       {% empty %}
         <li class="px-5 py-8 text-center text-sm text-slate-500">No activity recorded.</li>
       {% endfor %}
     </ul>
   </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-rest">
+    <h2 class="font-display text-sm font-semibold text-ink">Company pulse</h2>
+    <dl class="mt-4 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <dt class="text-sm text-slate-500">Active agents</dt>
+        <dd class="font-semibold text-ink">{{ agent_count }}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <dt class="text-sm text-slate-500">Registered clients</dt>
+        <dd class="font-semibold text-ink">{{ clients }}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <dt class="text-sm text-slate-500">New clients this month</dt>
+        <dd class="font-semibold text-ink">{{ new_clients_month }}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <dt class="text-sm text-slate-500">Completed value</dt>
+        <dd class="font-semibold text-ink">{{ revenue_completed|floatformat:0 }} {{ company.currency }}</dd>
+      </div>
+    </dl>
+    <div class="mt-5 rounded-lg bg-surface p-4">
+      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <span>Completion</span>
+        <span>{{ completion_rate }}%</span>
+      </div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-white">
+        <div class="h-full rounded-full bg-gradient-to-r from-brand to-accent" style="width: {{ completion_rate }}%"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="mt-6 rounded-lg border border-slate-200 bg-white shadow-rest">
+<div class="mt-6 rounded-xl border border-slate-200 bg-white shadow-rest">
   <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
     <h2 class="font-display text-sm font-semibold text-ink">Latest bookings</h2>
     <a href="{% url 'bookings:agent_list' %}" class="text-xs font-semibold text-accent-strong hover:underline">View all</a>

@@ -15,6 +15,7 @@ from django.utils import timezone
 from apps.bookings.models import Booking
 from apps.services.models import Service
 
+from . import analytics
 from .activity import log_activity
 from .decorators import client_required, owner_required, staff_required
 from .forms import (
@@ -76,12 +77,19 @@ def client_dashboard(request):
         "dashboard/client_dashboard.html",
         {
             "upcoming": upcoming,
+            "next_booking": upcoming.first(),
             "count_upcoming": bookings.filter(scheduled_for__gte=now)
             .exclude(status=Booking.Status.CANCELLED)
             .count(),
             "count_completed": bookings.filter(status=Booking.Status.COMPLETED).count(),
             "count_total": bookings.count(),
             "recent": bookings[:5],
+            "trend": analytics.monthly_series(bookings, months=6),
+            "status_chart": analytics.status_breakdown(bookings),
+            "completion_rate": analytics.completed_rate(bookings),
+            "spend": analytics.booking_value(
+                bookings, status=Booking.Status.COMPLETED
+            ),
         },
     )
 
@@ -103,6 +111,7 @@ def agent_dashboard(request):
         .exclude(status=Booking.Status.CANCELLED)
         .select_related("client", "service")[:6]
     )
+    trend = analytics.daily_series(assigned, days=14)
 
     return render(
         request,
@@ -121,6 +130,16 @@ def agent_dashboard(request):
             "recent_activity": Activity.objects.filter(user=agent)[:8],
             "availability": Availability.objects.filter(agent=agent),
             "time_off": TimeOff.objects.filter(agent=agent, end_date__gte=today),
+            "trend": trend,
+            "trend_total": sum(day["value"] for day in trend),
+            "status_chart": analytics.status_breakdown(assigned),
+            "top_services": analytics.rank_rows(
+                assigned.exclude(status=Booking.Status.CANCELLED), limit=4
+            ),
+            "completion_rate": analytics.completed_rate(assigned),
+            "completed_value": analytics.booking_value(
+                assigned, status=Booking.Status.COMPLETED
+            ),
         },
     )
 
@@ -246,6 +265,7 @@ def owner_dashboard(request):
     now = timezone.now()
     month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     bookings = Booking.objects.all()
+    trend = analytics.daily_series(bookings, days=14)
 
     agents = (
         User.objects.filter(role__in=[User.Role.AGENT, User.Role.OWNER], is_active=True)
@@ -287,6 +307,19 @@ def owner_dashboard(request):
             "recent_bookings": bookings.select_related("client", "agent", "service")[:8],
             "recent_activity": Activity.objects.select_related("user")[:10],
             "clients": User.objects.filter(role=User.Role.CLIENT).count(),
+            "trend": trend,
+            "trend_total": sum(day["value"] for day in trend),
+            "status_chart": analytics.status_breakdown(bookings),
+            "top_services": analytics.rank_rows(
+                bookings.exclude(status=Booking.Status.CANCELLED), limit=5
+            ),
+            "completion_rate": analytics.completed_rate(bookings),
+            "revenue_completed": analytics.booking_value(
+                bookings, status=Booking.Status.COMPLETED
+            ),
+            "new_clients_month": User.objects.filter(
+                role=User.Role.CLIENT, date_joined__gte=month_start
+            ).count(),
         },
     )
 
@@ -465,5 +498,13 @@ def owner_reports(request):
             "selected_agent": agent_id,
             "selected_status": status,
             "status_choices": Booking.Status.choices,
+            "agent_rank": analytics.agent_rank(bookings),
+            "status_chart": analytics.status_breakdown(bookings),
+            "report_total": bookings.count(),
+            "report_value": analytics.booking_value(bookings),
+            "report_completed_value": analytics.booking_value(
+                bookings, status=Booking.Status.COMPLETED
+            ),
+            "report_completion_rate": analytics.completed_rate(bookings),
         },
     )
