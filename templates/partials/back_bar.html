@@ -1,0 +1,15 @@
+{% load icons %}
+{% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
+  {% if name != 'home' %}
+    <div class="border-b border-slate-200/80 bg-white/85 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
+        <button type="button" data-go-back data-fallback="{% url 'core:home' %}" aria-label="Go back to the previous page" class="group inline-flex min-h-9 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-600 shadow-rest transition duration-[120ms] hover:-translate-y-px hover:border-brand/20 hover:bg-surface hover:text-brand hover:shadow-hover focus-visible:outline-none">
+          <span class="text-slate-400 transition duration-[120ms] group-hover:-translate-x-0.5 group-hover:text-brand">{% icon 'arrow-left' size=15 %}</span>
+          <span>Back</span>
+        </button>
+        <span class="hidden h-4 w-px bg-slate-200 sm:block" aria-hidden="true"></span>
+        <p class="hidden min-w-0 truncate text-xs font-medium text-slate-400 sm:block">Return to the previous page</p>
+      </div>
+    </div>
+  {% endif %}
+{% endwith %}

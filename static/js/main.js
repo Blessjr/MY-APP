@@ -4,9 +4,9 @@
 
   document.documentElement.classList.add("js");
 
-  /* ---------- Mobile navigation ---------- */
+  /* ---------- Compact navigation ---------- */
   const toggle = document.getElementById("nav-toggle");
-  const menu = document.getElementById("mobile-menu");
+  const menu = document.getElementById("compact-menu");
   const iconOpen = document.getElementById("icon-open");
   const iconClose = document.getElementById("icon-close");
 
@@ -65,6 +65,30 @@
     );
 
     revealTargets.forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- Back / return button ---------- */
+  const backButton = document.querySelector("[data-go-back]");
+  if (backButton) {
+    backButton.addEventListener("click", () => {
+      const fallback = backButton.getAttribute("data-fallback") || "/";
+      const referrer = document.referrer;
+      let sameOriginReferrer = false;
+
+      try {
+        sameOriginReferrer =
+          !!referrer && new URL(referrer).origin === window.location.origin;
+      } catch (_error) {
+        sameOriginReferrer = false;
+      }
+
+      if (sameOriginReferrer && window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+
+      window.location.assign(fallback);
+    });
   }
 
   /* ---------- Password visibility toggles ---------- */

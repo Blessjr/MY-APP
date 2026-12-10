@@ -37,14 +37,14 @@
       </a>
     </div>
 
-    <button id="nav-toggle" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+    <button id="nav-toggle" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 text-ink md:hidden" aria-expanded="false" aria-controls="compact-menu" aria-label="Open menu">
       <svg id="icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg id="icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </div>
 
-  <div id="mobile-menu" class="glass mx-3 hidden rounded-lg md:hidden">
-    <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4" aria-label="Mobile">
+  <div id="compact-menu" class="glass mx-3 hidden rounded-lg md:hidden">
+    <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4" aria-label="Menu">
       {% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
         <a href="{% url 'core:home' %}" {% if name == 'home' %}aria-current="page"{% endif %} class="rounded-md px-3 py-2.5 text-sm font-medium {% if name == 'home' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Home</a>
         <a href="{% url 'services:list' %}" {% if ns == 'services' %}aria-current="page"{% endif %} class="rounded-md px-3 py-2.5 text-sm font-medium {% if ns == 'services' %}bg-surface text-brand{% else %}text-slate-700 hover:bg-slate-50{% endif %}">Services</a>
