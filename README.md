@@ -1,7 +1,7 @@
-# NOVENTIQ Technologies — website, dashboards and client app
+# NOVENTIQ Technologies — website and dashboards
 
 Django + Tailwind business site built from the NOVENTIQ Technologies flyer, with
-role-based dashboards (owner / agent / client) and a Flutter client/agent app.
+role-based dashboards for the owner, agents and clients.
 
 All public content — services, contacts, locations, brand colours — is editable
 in Django admin. Bookings, working schedules and staff notes are managed from
@@ -14,10 +14,9 @@ the web dashboards or the API.
 | Backend | Django 6.1 |
 | API | Django REST Framework + SimpleJWT |
 | Styling | Tailwind CSS v4 (CLI build, no JS framework) |
-| Interactivity | ~90 lines of vanilla JS |
+| Interactivity | ~110 lines of vanilla JS |
 | Database | SQLite in development; Postgres via env vars |
 | Images | Pillow |
-| Mobile / web app | Flutter 3.50 (client + agent) |
 
 ## Quick start
 
@@ -80,8 +79,8 @@ is safe to run again after resetting the database.
 .\.venv\Scripts\python.exe manage.py changepassword Claire
 ```
 
-Both accounts can sign in on the website or the Flutter app. Change or remove
-them before sharing a public deployment.
+Both accounts can sign in on the website. Change or remove them before sharing
+a public deployment.
 
 ## Roles and dashboards
 
@@ -96,10 +95,9 @@ them before sharing a public deployment.
 | See own activity log / add notes | ✓ | ✓ | — |
 | Create and deactivate agents | ✓ | — | — |
 | See every agent's bookings and report | ✓ | — | — |
-| Use the Flutter app | agent view | ✓ | ✓ |
 
 The owner may also take agent work; an agent can never act as an owner. Clients
-are always created with the `client` role and only see their own bookings.in
+are always created with the `client` role and only see their own bookings.
 
 All roles sign in through the same website login at `/accounts/login/`; owners
 can also use Django admin at `/admin/`. Each browser profile has its own
@@ -127,23 +125,6 @@ Web entry points:
 Owners create agents from **Dashboard → Agents → New agent**. Agents sign in
 with the username/password set there; they cannot promote themselves.
 
-## API overview
-
-The authenticated Flutter app uses the same Django accounts and database.
-Public endpoints provide site settings, services, agents and availability;
-clients can register, book and submit contact enquiries; staff can manage
-bookings and schedules; owners can manage agents and view reports.
-
-- Authentication: `/api/auth/register/`, `/api/auth/token/`,
-  `/api/auth/token/refresh/`
-- Public content and enquiries: `/api/site/`, `/api/services/`,
-  `/api/agents/`, `/api/enquiries/`
-- Account and booking: `/api/me/`, `/api/bookings/`
-- Staff and owner: `/api/agent/schedule/`, `/api/agent/time-off/`,
-  `/api/agent/activities/`, `/api/owner/agents/`, `/api/owner/reports/`
-
-See `/api/docs/` for the complete request and response schemas.
-
 ## Editing content
 
 | To change… | Go to admin → |
@@ -167,56 +148,6 @@ immediately — no rebuild. Tailwind utilities for those colours are defined in
 The booking flow uses each service's `duration_minutes` and the agent's active
 weekly `Availability`, minus existing bookings and `TimeOff`. Slots are generated
 in 30-minute steps (60-minute service = 5 slots in a 09:00–12:00 window).
-
-## Flutter app
-
-The app lives in `mobile/`. Guests can browse the live website content, services
-and contact options before signing in. It uses the same API users, supports
-client self-registration, service/agent browsing, live slot selection, booking,
-cancellation, agent bookings, schedule/time-off and an activity log. Owners can
-use it in agent mode; owner reports live in the web dashboard.
-
-```powershell
-cd mobile
-flutter pub get
-
-# Flutter web
-flutter run -d chrome --web-port 3000 `
-  --dart-define=API_BASE=http://127.0.0.1:8000/api
-
-# Android emulator instead of a browser
-flutter run --dart-define=API_BASE=http://10.0.2.2:8000/api
-```
-
-For a release APK, use the deployed Django API's HTTPS URL:
-
-```powershell
-flutter build apk --release `
-  --dart-define=API_BASE=https://api.example.com/api
-```
-
-Replace `https://api.example.com/api` with the actual deployment URL before
-building; the example is not a configured production endpoint.
-
-Build checks:
-
-```powershell
-cd mobile
-flutter analyze
-flutter test
-flutter build web --dart-define=API_BASE=http://127.0.0.1:8000/api
-```
-
-`API_BASE` defaults to `http://127.0.0.1:8000/api`. For a physical phone, use the
-computer's LAN address (for example `http://192.168.1.20:8000/api`) and add that
-host to `DJANGO_ALLOWED_HOSTS`.
-
-Development allows every CORS origin because Flutter web picks a local port. In
-production list the app origin explicitly:
-
-```env
-CORS_ALLOWED_ORIGINS=https://app.example.com
-```
 
 ## API overview
 
@@ -257,8 +188,7 @@ apps/siteconfig/   SiteSettings, Contact, Location, context processor
 templates/         base shell, partials, public pages, role dashboards
 assets/css/        Tailwind source (input.css) — outside static/ on purpose
 static/css/        built stylesheet (committed so runserver works out of the box)
-static/js/         mobile nav, scroll reveal, footer year, booking slot picker
-mobile/            Flutter client/agent app
+static/js/         navigation, scroll reveal, footer year, booking slot picker
 docs/              flyer-inventory.md (source-of-truth transcription)
 scripts/           make_assets.py, smoke_test.py, check_site.py, seed_test_users.py
 ```
@@ -319,7 +249,7 @@ PostgreSQL for a larger or concurrent production workload.
 1. Install `requirements-prod.txt` on the Linux server.
 2. Set env vars: `DJANGO_SECRET_KEY` (at least 32 random bytes),
    `DJANGO_ALLOWED_HOSTS`, `SITE_URL`, `CONTACT_NOTIFICATION_EMAIL`, plus
-   `EMAIL_HOST*` for SMTP. Add `CORS_ALLOWED_ORIGINS` for the Flutter web app.
+   `EMAIL_HOST*` for SMTP.
 3. For Postgres, set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`,
    `POSTGRES_HOST`, `POSTGRES_PORT` — SQLite is used when `POSTGRES_DB` is empty.
 4. Run:
@@ -342,11 +272,6 @@ cookies, SSL redirect and compressed manifest static storage.
 .\.venv\Scripts\python.exe manage.py test
 .\.venv\Scripts\python.exe scripts\smoke_test.py
 .\.venv\Scripts\python.exe scripts\check_site.py
-
-# Flutter
-cd mobile
-flutter analyze
-flutter test
 ```
 
 `smoke_test.py` renders every public page, submits the contact form, signs in as
@@ -370,7 +295,7 @@ stylesheet reflects the current templates.
   saves).
 - `SiteSettings` is exposed to templates as `company` (not `site`, which Django's
   login view already uses).
-- A logo image is not included yet; the site and app use a text wordmark and a
+- A logo image is not included yet; the site uses a text wordmark and a
   monogram tile. Upload the real logo in admin when available.
 - The API uses a development-length `DJANGO_SECRET_KEY` locally, which makes
   PyJWT print `InsecureKeyLengthWarning` during tests. Set a 32+ byte key in

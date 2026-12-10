@@ -81,7 +81,7 @@ class MeView(APIView):
 
 
 class PasswordChangeView(APIView):
-    """Change the signed-in user's password (used by the mobile app)."""
+    """Change the signed-in user's password."""
 
     throttle_scope = "auth"
 

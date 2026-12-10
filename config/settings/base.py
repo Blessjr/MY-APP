@@ -189,7 +189,7 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "NOVENTIQ Technologies API",
     "DESCRIPTION": (
-        "Shared website and Flutter API for public content, accounts, bookings, "
+        "Website API for public content, accounts, bookings, "
         "staff schedules, contact enquiries and owner reporting."
     ),
     "VERSION": "1.0.0",

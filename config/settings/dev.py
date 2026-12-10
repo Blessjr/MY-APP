@@ -15,8 +15,8 @@ MAILERS = {
 
 INTERNAL_IPS = ["127.0.0.1"]
 
-# Flutter web dev serves from a random localhost port, so allow all origins
-# locally. Production must list explicit origins (see prod.py).
+# Development allows all cross-origin requests so local tools can call the API.
+# Production must list explicit origins (see prod.py).
 CORS_ALLOW_ALL_ORIGINS = True
 
 # WhiteNoise still serves static files locally so the built CSS is picked up

@@ -23,7 +23,7 @@ def _slots_payload(agent, service, day):
 
 @require_GET
 def slots_json(request):
-    """JSON list of bookable ISO datetimes, used by both web and Flutter."""
+    """JSON list of bookable ISO datetimes for the booking form."""
     agent_id = request.GET.get("agent")
     service_id = request.GET.get("service")
     date_str = request.GET.get("date")

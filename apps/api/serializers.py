@@ -78,7 +78,7 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
 
 
 class PasswordChangeSerializer(serializers.Serializer):
-    """Authenticated password change used by the mobile client."""
+    """Authenticated password change for the current user."""
 
     old_password = serializers.CharField(write_only=True, trim_whitespace=False)
     new_password1 = serializers.CharField(write_only=True, trim_whitespace=False)

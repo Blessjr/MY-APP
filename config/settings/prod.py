@@ -30,7 +30,7 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
-# --- CORS (Flutter app) ---------------------------------------------------
+# --- CORS (API clients) ---------------------------------------------------
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in env("CORS_ALLOWED_ORIGINS", "").split(",")  # noqa: F405

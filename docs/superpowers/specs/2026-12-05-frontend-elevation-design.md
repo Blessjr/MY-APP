@@ -50,8 +50,8 @@ navy band, gradient depth fields), while dense content surfaces stay solid.
 - **No dark theme** in this pass. The site is light-only today (`color-scheme:
   light`); the admin color system is single-theme. Listed as a possible later
   enhancement, not this project.
-- **No Flutter/mobile restyle** — no Flutter SDK exists on this machine; that
-  is a separate future pass.
+- **Web app only.** The former Flutter client has been removed; this pass and
+  all future work cover the Django website and dashboards.
 - **No new imagery** — all factual/brand imagery stays (flyer, OG image).
   The hero is designed *around* the existing flyer photo (better framing,
   depth, background composition). No generated or replacement photographic
@@ -84,7 +84,6 @@ navy band, gradient depth fields), while dense content surfaces stay solid.
 - **Environment:** Django is not installed on this machine. Step one of
   implementation is creating `.venv` with exactly the pinned
   `requirements.txt` versions (no upgrades) so the app can run for visual QA.
-  `flutter`/`dart` absent → Flutter untouched.
 - **Runtime JS stays vanilla** (`static/js/main.js`, one file, `defer`).
 - **Content is data:** hero copy, services, contacts, highlights, pillars all
   come from the DB — designs must work with variable-length and empty content
@@ -228,7 +227,6 @@ today:
   with zero effect today).
 - Duplicate WhatsApp markup → shared partial.
 - `agent_bookings` status buttons get per-row `aria-label`s.
-- Currency/brand hardcodes in Flutter — out of scope (no SDK).
 
 ### 6.8 Liquid Glass application map (per DESIGN.md)
 
